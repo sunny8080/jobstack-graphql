@@ -4,16 +4,17 @@ import cookieParser from 'cookie-parser';
 import { connectDatabase } from './config/db.js';
 import cors from 'cors';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware as apolloMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { createContext, GraphQLContext } from './graphql/config.js';
+import { typeDefs } from './graphql/schema/index.js';
+import { resolvers } from './graphql/resolvers/index.js';
 
-export const __filename = fileURLToPath(import.meta.url);
-export const __dirname = path.dirname(__filename);
+export const __filename = import.meta.filename;
+export const __dirname = import.meta.dirname;
 
 const app = express();
 const httpServer = http.createServer(app);
@@ -30,34 +31,6 @@ app.use(
   express.urlencoded({ extended: true, limit: '10kb' }),
   express.static(path.join(__dirname, 'public')),
 );
-
-const books = [
-  {
-    title: 'The Awakening',
-    author: 'Kate Chopin',
-  },
-  {
-    title: 'City of Glass',
-    author: 'Paul Auster',
-  },
-];
-
-const typeDefs = `#graphql
-  type Book {
-    title: String
-    author: String
-  }
-
-  type Query {
-    books: [Book]
-  }
-`;
-
-const resolvers = {
-  Query: {
-    books: () => books,
-  },
-};
 
 // Apollo server
 const apolloServer = new ApolloServer<GraphQLContext>({

@@ -1,0 +1,9 @@
+# Declare empty query and mutation so we can extend for each schema
+# for more see user.graphql
+type Query {
+  _empty: String
+}
+
+type Mutation {
+  _empty: String
+}

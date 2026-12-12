@@ -1,0 +1,10 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+# Extend global Query type, so it's also Query
+extend type Query {
+  me: User
+}
