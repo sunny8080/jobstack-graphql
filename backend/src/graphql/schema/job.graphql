@@ -1,0 +1,30 @@
+type Job {
+  id: ID!
+  title: String!
+  description: String!
+  location: String!
+  employmentType: EmploymentType!
+  category: String!
+  salaryRange: String
+  company: Company!
+  employer: User!
+  status: JobStatus!
+  createdAt: String!
+  updatedAt: String!
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum JobStatus {
+  OPENED
+  CLOSED
+}
+
+extend type Query {
+  jobs: [Job]
+}

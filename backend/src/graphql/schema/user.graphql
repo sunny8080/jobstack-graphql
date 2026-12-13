@@ -2,6 +2,12 @@ type User {
   id: ID!
   name: String!
   email: String!
+  role: UserRole!
+}
+
+enum UserRole {
+  CANDIDATE
+  EMPLOYER
 }
 
 # Extend global Query type, so it's also Query

@@ -1,0 +1,65 @@
+[
+  {
+    "_id": "660000000000000000000001",
+    "name": "Linear",
+    "website": "https://linear.app",
+    "description": "The issue tracking and project management tool built for high-performance teams.",
+    "owner": "650000000000000000000001"
+  },
+  {
+    "_id": "660000000000000000000002",
+    "name": "Vercel",
+    "website": "https://vercel.com",
+    "description": "The platform for frontend developers, providing the speed and reliability innovators need to create at the edge.",
+    "owner": "650000000000000000000002"
+  },
+  {
+    "_id": "660000000000000000000003",
+    "name": "Notion",
+    "website": "https://notion.so",
+    "description": "A connected workspace for docs, projects, and knowledge.",
+    "owner": "650000000000000000000003"
+  },
+  {
+    "_id": "660000000000000000000004",
+    "name": "Figma",
+    "website": "https://figma.com",
+    "description": "A collaborative interface design platform for teams.",
+    "owner": "650000000000000000000004"
+  },
+  {
+    "_id": "660000000000000000000005",
+    "name": "Stripe",
+    "website": "https://stripe.com",
+    "description": "Financial infrastructure for businesses around the world.",
+    "owner": "650000000000000000000005"
+  },
+  {
+    "_id": "660000000000000000000006",
+    "name": "Headspace",
+    "website": "https://headspace.com",
+    "description": "A guide to everyday mental health and wellbeing.",
+    "owner": "650000000000000000000006"
+  },
+  {
+    "_id": "660000000000000000000007",
+    "name": "Webflow",
+    "website": "https://webflow.com",
+    "description": "A visual development platform for building professional websites.",
+    "owner": "650000000000000000000007"
+  },
+  {
+    "_id": "660000000000000000000008",
+    "name": "Airtable",
+    "website": "https://airtable.com",
+    "description": "A platform for building collaborative applications.",
+    "owner": "650000000000000000000008"
+  },
+  {
+    "_id": "660000000000000000000009",
+    "name": "Dropbox",
+    "website": "https://dropbox.com",
+    "description": "Tools that help teams create, share, and work together.",
+    "owner": "650000000000000000000009"
+  }
+]

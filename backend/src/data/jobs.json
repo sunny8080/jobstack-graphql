@@ -1,0 +1,110 @@
+[
+  {
+    "_id": "670000000000000000000001",
+    "title": "Senior Product Designer",
+    "company": "660000000000000000000001",
+    "employer": "650000000000000000000001",
+    "location": "New York, NY · Remote",
+    "employmentType": "full-time",
+    "salaryRange": "$140k – $180k",
+    "category": "Design",
+    "status": "opened",
+    "description": "Shape the future of how ambitious teams build software. Work across the product from early exploration through polished launch, partnering closely with product and engineering."
+  },
+  {
+    "_id": "670000000000000000000002",
+    "title": "Frontend Engineer, Design Systems",
+    "company": "660000000000000000000002",
+    "employer": "650000000000000000000002",
+    "location": "Remote · US",
+    "employmentType": "full-time",
+    "salaryRange": "$160k – $210k",
+    "category": "Engineering",
+    "status": "opened",
+    "description": "Build delightful, high-performance experiences for developers. Contribute to the design system and core interfaces used by teams around the world."
+  },
+  {
+    "_id": "670000000000000000000003",
+    "title": "Growth Marketing Manager",
+    "company": "660000000000000000000003",
+    "employer": "650000000000000000000003",
+    "location": "San Francisco, CA · Hybrid",
+    "employmentType": "full-time",
+    "salaryRange": "$120k – $155k",
+    "category": "Marketing",
+    "status": "opened",
+    "description": "Own growth programs that help more people discover and love Notion. Bring creative campaigns to life and build repeatable growth engines."
+  },
+  {
+    "_id": "670000000000000000000004",
+    "title": "Product Manager, AI",
+    "company": "660000000000000000000004",
+    "employer": "650000000000000000000004",
+    "location": "New York, NY · Hybrid",
+    "employmentType": "full-time",
+    "salaryRange": "$150k – $195k",
+    "category": "Product",
+    "status": "opened",
+    "description": "Bring new AI-powered creative workflows to life. Partner with design, research, and engineering to turn ambitious ideas into products people love."
+  },
+  {
+    "_id": "670000000000000000000005",
+    "title": "Backend Engineer",
+    "company": "660000000000000000000005",
+    "employer": "650000000000000000000005",
+    "location": "Remote · US",
+    "employmentType": "full-time",
+    "salaryRange": "$170k – $230k",
+    "category": "Engineering",
+    "status": "opened",
+    "description": "Build reliable infrastructure that powers the internet economy. Solve complex distributed systems problems and help businesses grow."
+  },
+  {
+    "_id": "670000000000000000000006",
+    "title": "Brand Designer",
+    "company": "660000000000000000000006",
+    "employer": "650000000000000000000006",
+    "location": "Los Angeles, CA · Hybrid",
+    "employmentType": "contract",
+    "salaryRange": "$80 – $110 / hr",
+    "category": "Design",
+    "status": "opened",
+    "description": "Make mental health more approachable through thoughtful, memorable brand experiences across digital and physical touchpoints."
+  },
+  {
+    "_id": "670000000000000000000007",
+    "title": "Customer Success Lead",
+    "company": "660000000000000000000007",
+    "employer": "650000000000000000000007",
+    "location": "Remote · US",
+    "employmentType": "full-time",
+    "salaryRange": "$105k – $145k",
+    "category": "Customer success",
+    "status": "opened",
+    "description": "Help customers unlock the full power of visual development. Build trusted relationships and guide teams toward lasting success."
+  },
+  {
+    "_id": "670000000000000000000008",
+    "title": "Data Analyst",
+    "company": "660000000000000000000008",
+    "employer": "650000000000000000000008",
+    "location": "Remote · US",
+    "employmentType": "full-time",
+    "salaryRange": "$115k – $150k",
+    "category": "Data",
+    "status": "opened",
+    "description": "Turn data into decisions. Work with teams across the company to uncover insights and build a clearer picture of customers."
+  },
+  {
+    "_id": "670000000000000000000009",
+    "title": "Content Strategist",
+    "company": "660000000000000000000009",
+    "employer": "650000000000000000000009",
+    "location": "Remote · US",
+    "employmentType": "full-time",
+    "salaryRange": "$100k – $135k",
+    "category": "Marketing",
+    "status": "opened",
+    "description": "Shape the stories that make creative collaboration feel effortless. Develop clear, human content for products used by millions."
+  }
+]

@@ -12,6 +12,7 @@ import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHt
 import { createContext, GraphQLContext } from './graphql/config.js';
 import { typeDefs } from './graphql/schema/index.js';
 import { resolvers } from './graphql/resolvers/index.js';
+import { seedDatabase } from './controllers/seedController.js';
 
 export const __filename = import.meta.filename;
 export const __dirname = import.meta.dirname;
@@ -54,7 +55,11 @@ app.get('/api/health', (req, res) => {
   res.send({ status: 'ok' });
 });
 
-app.get('/', (req, res) => {
+if (process.env.NODE_ENV !== 'production') {
+  app.get('/api/seed', seedDatabase);
+}
+
+app.get('/', (_req, res) => {
   res.send('Hello from JobStack backend');
 });
 
