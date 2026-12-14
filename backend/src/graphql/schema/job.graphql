@@ -7,7 +7,6 @@ type Job {
   category: String!
   salaryRange: String
   company: Company!
-  employer: User!
   status: JobStatus!
   createdAt: String!
   updatedAt: String!
@@ -27,4 +26,5 @@ enum JobStatus {
 
 extend type Query {
   jobs: [Job]
+  job(id: ID!): Job
 }

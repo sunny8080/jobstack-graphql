@@ -3,5 +3,8 @@ type Company {
   name: String!
   website: String
   description: String
-  owner: User!
+}
+
+type Query {
+  company(id: ID!): Company!
 }

@@ -51,12 +51,12 @@ app.use(
 );
 
 // REST endpoints
-app.get('/api/health', (req, res) => {
+app.get('/health', (req, res) => {
   res.send({ status: 'ok' });
 });
 
 if (process.env.NODE_ENV !== 'production') {
-  app.get('/api/seed', seedDatabase);
+  app.get('/seed', seedDatabase);
 }
 
 app.get('/', (_req, res) => {

@@ -33,6 +33,7 @@ const jobSchema = new Schema(
     salaryRange: {
       type: String,
       trim: true,
+      default: 'Not provided',
     },
     company: {
       type: Schema.Types.ObjectId,
