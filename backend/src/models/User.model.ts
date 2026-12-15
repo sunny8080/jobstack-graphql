@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType } from 'mongoose';
+import { HydratedDocument, Model, Schema, model, type InferSchemaType } from 'mongoose';
 import bcrypt from 'bcrypt';
 
 const userSchema = new Schema(
@@ -46,5 +46,9 @@ userSchema.methods.isPasswordCorrect = async function (password: string) {
   return await bcrypt.compare(password, this.password);
 };
 
-export type UserDocument = InferSchemaType<typeof userSchema>;
-export const UserModel = model('User', userSchema);
+interface UserMethods {
+  isPasswordCorrect(password: string): Promise<boolean>;
+}
+
+export type UserDocument = HydratedDocument<InferSchemaType<typeof userSchema>, UserMethods>;
+export const UserModel = model<InferSchemaType<typeof userSchema>, Model<InferSchemaType<typeof userSchema>, {}, UserMethods>>('User', userSchema);

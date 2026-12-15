@@ -38,6 +38,7 @@ const apolloServer = new ApolloServer<GraphQLContext>({
   typeDefs,
   resolvers,
   plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
+  introspection: process.env.NODE_ENV !== 'production',
 });
 
 await apolloServer.start();

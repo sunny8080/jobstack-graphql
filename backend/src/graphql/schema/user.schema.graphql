@@ -10,7 +10,7 @@ enum UserRole {
   EMPLOYER
 }
 
-# Extend global Query type, so it's also Query
-extend type Query {
-  me: User
-}
+# # Extend global Query type, so it's also Query
+# extend type Query {
+
+# }

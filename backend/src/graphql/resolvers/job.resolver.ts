@@ -1,3 +1,4 @@
+import { GraphQLError } from 'graphql';
 import type { Resolvers } from '../../generated/graphql.js';
 import type { JobDocument } from '../../models/Job.model.js';
 import { getCompanyById } from '../../services/company.services.js';
@@ -23,13 +24,17 @@ const jobResolver: Resolvers = {
       return getAllJobs();
     },
     job: async (_parent, args) => {
-      return getJobById(args.id);
+      const job = await getJobById(args.id);
+      if (!job) throw new GraphQLError('Job not found');
+      return job;
     },
   },
 
   Job: {
     company: async (parent: JobDocument) => {
-      return getCompanyById(parent.company.toString());
+      const company = await getCompanyById(parent.company.toString());
+      if (!company) throw new GraphQLError('Company not found');
+      return company;
     },
     // employer: async (parent: JobDocument) => {
     //   return getUserById(parent.employer);

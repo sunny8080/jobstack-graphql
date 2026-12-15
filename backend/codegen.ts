@@ -10,9 +10,9 @@ const config: CodegenConfig = {
         contextType: '../graphql/config.js#GraphQLContext',
         useIndexSignature: true,
         mappers: {
-          Job: './src/models/Job.model.ts#JobDocument',
-          Company: './src/models/Company.model.ts#CompanyDocument',
-          User: './src/models/User.model.ts#UserDocument',
+          Job: './../models/Job.model.js#JobDocument',
+          Company: './../models/Company.model.js#CompanyDocument',
+          User: './../models/User.model.js#UserDocument',
         },
       },
     },
