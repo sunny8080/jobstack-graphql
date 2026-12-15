@@ -1,6 +1,4 @@
-import { UserDocument } from '../../models/User.model.js';
-import type { GraphQLContext } from '../config.js';
-import type { GraphQLResolveInfo } from 'graphql';
+import type { Resolvers } from '../../generated/graphql.js';
 
 interface User {
   id: string;
@@ -9,7 +7,7 @@ interface User {
   role: string;
 }
 
-const userResolvers = {
+const userResolvers: Resolvers = {
   // Enum Resolver
   UserRole: {
     CANDIDATE: 'candidate',
@@ -18,7 +16,7 @@ const userResolvers = {
 
   // Graphql Query defined in user schema
   Query: {
-    me: (parent: unknown, args: any, context: GraphQLContext, info: GraphQLResolveInfo): User | null => {
+    me: (parent, args, context, info) => {
       // console.log(parent);
       // console.log(args);
       // console.log(context.user);

@@ -1,10 +1,9 @@
+import type { Resolvers } from '../../generated/graphql.js';
 import type { JobDocument } from '../../models/Job.model.js';
 import { getCompanyById } from '../../services/company.services.js';
 import { getAllJobs, getJobById } from '../../services/job.services.js';
-import { getUserById } from '../../services/user.services.js';
-import { GraphQLContext } from '../config.js';
 
-const jobResolver = {
+const jobResolver: Resolvers = {
   // Enum resolver
   EmploymentType: {
     FULL_TIME: 'full-time',
@@ -19,17 +18,18 @@ const jobResolver = {
   },
 
   Query: {
-    jobs: async (_parent: unknown, _args: any, _context: GraphQLContext) => {
+    // jobs: async (_parent: unknown, _args: any, _context: GraphQLContext) => {
+    jobs: async () => {
       return getAllJobs();
     },
-    job: async (_parent: unknown, args: any) => {
+    job: async (_parent, args) => {
       return getJobById(args.id);
     },
   },
 
   Job: {
     company: async (parent: JobDocument) => {
-      return getCompanyById(parent.company);
+      return getCompanyById(parent.company.toString());
     },
     // employer: async (parent: JobDocument) => {
     //   return getUserById(parent.employer);

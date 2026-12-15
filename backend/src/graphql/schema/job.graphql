@@ -25,6 +25,6 @@ enum JobStatus {
 }
 
 extend type Query {
-  jobs: [Job]
-  job(id: ID!): Job
+  jobs: [Job!]
+  job(id: ID!): Job!
 }

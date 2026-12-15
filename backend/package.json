@@ -7,7 +7,9 @@
     "build": "tsc && copyfiles -u 1 \"src/graphql/schema/**/*.graphql\" \"src/data/*.json\" dist",
     "start": "npm run build && NODE_ENV=production node dist/server.js",
     "dev": "tsx watch src/server.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "codegen": "graphql-codegen",
+    "codegen:watch": "graphql-codegen --watch"
   },
   "keywords": [],
   "type": "module",
@@ -27,6 +29,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typescript": "^7.0.2",
+    "@graphql-codegen/typescript-resolvers": "^7.0.1",
+    "@parcel/watcher": "^2.6.0",
     "@types/bcrypt": "^6.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",

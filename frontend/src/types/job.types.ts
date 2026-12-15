@@ -1,6 +1,9 @@
 import type { CompanyInterface } from './company.types';
 import type { UserInterface } from './user.types';
 
+// Note - writing interfaces is not required
+// as these will be generated automatically by codegen
+
 export type EmploymentType = 'FULL_TIME' | 'PART_TIME' | 'CONTRACT' | 'INTERNSHIP';
 
 export interface JobInterface {

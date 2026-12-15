@@ -1,9 +1,9 @@
 import { useNavigate, useParams } from 'react-router';
 import Icon from '../components/Icon';
 import { useQuery } from '@apollo/client/react';
-import { GET_JOB } from '../graphql/queries/job.queries';
 import Footer from '../components/Footer';
 import { formatDateIST, jobType } from '../utils/utils';
+import { GetJobDocument } from '../generated/graphql';
 
 const JobDetails = () => {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ const JobDetails = () => {
     data: { job } = {},
     error,
     loading,
-  } = useQuery(GET_JOB, {
+  } = useQuery(GetJobDocument, {
     variables: { id: jobId ?? '' },
   });
   const onApply = () => {};
@@ -71,7 +71,7 @@ const JobDetails = () => {
                   <p>{job.company?.description}</p>
                 </div>
 
-                <a href={job.company?.website} className="small-outline">
+                <a href={job.company?.website ?? '/'} className="small-outline">
                   Company Site ↗
                 </a>
               </div>

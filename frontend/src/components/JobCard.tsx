@@ -1,9 +1,14 @@
 import { useNavigate } from 'react-router';
-import type { JobInterface } from '../types/job.types';
 import { formatDateIST, jobType } from '../utils/utils';
+import type { GetJobsQuery } from '../generated/graphql';
+// import type { GetJobsDocument } from '../generated/graphql';
+// import type { ResultOf } from '@graphql-typed-document-node/core';
+
+type Job = NonNullable<GetJobsQuery['jobs']>[number];
+// type Job = NonNullable<ResultOf<typeof GetJobsDocument>['jobs']>[number];
 
 type JobCardProps = {
-  job: JobInterface;
+  job: Job;
 };
 
 export function JobCard({ job }: JobCardProps) {

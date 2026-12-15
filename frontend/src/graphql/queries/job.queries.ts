@@ -1,12 +1,6 @@
-import { gql } from '@apollo/client';
-import type { TypedDocumentNode } from '@graphql-typed-document-node/core';
-import type { JobInterface } from '../../types/job.types';
+import { graphql } from '../../generated/gql';
 
-interface GetJobsResponse {
-  jobs: JobInterface[];
-}
-
-export const GET_JOBS: TypedDocumentNode<GetJobsResponse> = gql`
+export const GET_JOBS = graphql(`
   query GetJobs {
     jobs {
       id
@@ -26,9 +20,9 @@ export const GET_JOBS: TypedDocumentNode<GetJobsResponse> = gql`
       description
     }
   }
-`;
+`);
 
-export const GET_JOB: TypedDocumentNode<{ job: JobInterface | null }, { id: string }> = gql`
+export const GET_JOB = graphql(`
   query GetJob($id: ID!) {
     job(id: $id) {
       id
@@ -49,4 +43,4 @@ export const GET_JOB: TypedDocumentNode<{ job: JobInterface | null }, { id: stri
       description
     }
   }
-`;
+`);

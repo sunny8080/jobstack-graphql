@@ -6,14 +6,15 @@ import { getCurrentUser } from '../utils/utils';
 import { useNavigate } from 'react-router';
 
 import { useQuery } from '@apollo/client/react';
-import { GET_JOBS } from './../graphql/queries/job.queries';
+import { GetJobsDocument } from '../generated/graphql';
 
 const Homepage = () => {
   const [search, setSearch] = useState('');
   const user = getCurrentUser();
   const navigate = useNavigate();
 
-  const { loading, data } = useQuery(GET_JOBS);
+  // const { loading, data } = useQuery(GET_JOBS);
+  const { loading, data } = useQuery(GetJobsDocument);
   const jobs = data?.jobs || [];
 
   const onSignUp = () => {};
