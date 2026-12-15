@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc && copyfiles -u 1 \"src/graphql/schema/**/*.graphql\" \"src/data/*.json\" dist",
     "start": "npm run build && NODE_ENV=production node dist/server.js",
-    "dev": "tsx watch src/server.ts",
+    "dev": "concurrently \"tsx watch src/server.ts\" \"graphql-codegen --watch\"",
     "typecheck": "tsc --noEmit",
     "codegen": "graphql-codegen",
     "codegen:watch": "graphql-codegen --watch"
@@ -39,6 +39,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
     "copyfiles": "^2.4.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

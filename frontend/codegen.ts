@@ -9,6 +9,7 @@ const config: CodegenConfig = {
       preset: 'client',
     },
   },
+  watch: true,
 };
 
 export default config;
