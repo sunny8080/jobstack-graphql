@@ -13,6 +13,7 @@ const config: CodegenConfig = {
           Job: './../models/Job.model.js#JobDocument',
           Company: './../models/Company.model.js#CompanyDocument',
           User: './../models/User.model.js#UserDocument',
+          Application: './../models/Application.model.js#ApplicationDocument',
         },
       },
     },

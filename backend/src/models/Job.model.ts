@@ -57,7 +57,7 @@ const jobSchema = new Schema(
   { timestamps: true },
 );
 
-jobSchema.index({ title: 'text', description: 'text', category: 'text', tags: 'text' });
+jobSchema.index({ title: 'text', description: 'text', category: 'text' });
 
 export type JobDocument = InferSchemaType<typeof jobSchema>;
 export const JobModel = model('Job', jobSchema);

@@ -31,9 +31,6 @@ const jobResolver: Resolvers = {
     company: async (parent: JobDocument) => {
       return getCompanyById(parent.company.toString());
     },
-    // employer: async (parent: JobDocument) => {
-    //   return getUserById(parent.employer);
-    // },
   },
 
   Mutation: {

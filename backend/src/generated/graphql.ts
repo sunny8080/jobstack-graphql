@@ -2,6 +2,7 @@ import { GraphQLResolveInfo } from 'graphql';
 import { JobDocument } from './../models/Job.model.js';
 import { CompanyDocument } from './../models/Company.model.js';
 import { UserDocument } from './../models/User.model.js';
+import { ApplicationDocument } from './../models/Application.model.js';
 import { GraphQLContext } from '../graphql/config.js';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
@@ -14,6 +15,29 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+};
+
+export type Application = {
+  __typename?: 'Application';
+  candidate: User;
+  createdAt: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  job: Job;
+  message?: Maybe<Scalars['String']['output']>;
+  status: ApplicationStatus;
+  updatedAt: Scalars['String']['output'];
+};
+
+export enum ApplicationStatus {
+  Rejected = 'REJECTED',
+  Reviewed = 'REVIEWED',
+  Shortlisted = 'SHORTLISTED',
+  Submitted = 'SUBMITTED'
+}
+
+export type ApplyForJobInput = {
+  jobId: Scalars['ID']['input'];
+  message?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Auth = {
@@ -33,6 +57,15 @@ export type Company = {
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
   website?: Maybe<Scalars['String']['output']>;
+};
+
+export type CreateJobInput = {
+  category: Scalars['String']['input'];
+  description: Scalars['String']['input'];
+  employmentType: EmploymentType;
+  location: Scalars['String']['input'];
+  salaryRange: Scalars['String']['input'];
+  title: Scalars['String']['input'];
 };
 
 export enum EmploymentType {
@@ -70,9 +103,30 @@ export type LoginInput = {
 export type Mutation = {
   __typename?: 'Mutation';
   _empty?: Maybe<Scalars['String']['output']>;
+  applyForJob: Application;
+  createJob: Job;
+  deleteJob?: Maybe<Scalars['String']['output']>;
   login: AuthPayload;
   logout: Scalars['String']['output'];
   register: AuthPayload;
+  registerCompany: Company;
+  updateCompany: Company;
+  updateJob: Job;
+};
+
+
+export type MutationApplyForJobArgs = {
+  input: ApplyForJobInput;
+};
+
+
+export type MutationCreateJobArgs = {
+  input: CreateJobInput;
+};
+
+
+export type MutationDeleteJobArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -85,10 +139,28 @@ export type MutationRegisterArgs = {
   input: RegisterInput;
 };
 
+
+export type MutationRegisterCompanyArgs = {
+  input: RegisterCompanyInput;
+};
+
+
+export type MutationUpdateCompanyArgs = {
+  input: UpdateCompanyInput;
+};
+
+
+export type MutationUpdateJobArgs = {
+  input: UpdateJobInput;
+};
+
 export type Query = {
   __typename?: 'Query';
   _empty?: Maybe<Scalars['String']['output']>;
   company: Company;
+  getCurrentUser: User;
+  getReceivedApplications: Array<Application>;
+  getSentApplications: Array<Application>;
   job: Job;
   jobs?: Maybe<Array<Job>>;
 };
@@ -99,8 +171,19 @@ export type QueryCompanyArgs = {
 };
 
 
+export type QueryGetReceivedApplicationsArgs = {
+  jobId: Scalars['ID']['input'];
+};
+
+
 export type QueryJobArgs = {
   id: Scalars['ID']['input'];
+};
+
+export type RegisterCompanyInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  website?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type RegisterInput = {
@@ -108,6 +191,22 @@ export type RegisterInput = {
   name: Scalars['String']['input'];
   password: Scalars['String']['input'];
   role: Scalars['String']['input'];
+};
+
+export type UpdateCompanyInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  website?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type UpdateJobInput = {
+  category?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  employmentType?: InputMaybe<EmploymentType>;
+  id: Scalars['ID']['input'];
+  location?: InputMaybe<Scalars['String']['input']>;
+  salaryRange?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type User = {
@@ -197,10 +296,14 @@ export type DirectiveResolverFn<TResult = Record<PropertyKey, never>, TParent = 
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = ResolversObject<{
+  Application: ResolverTypeWrapper<ApplicationDocument>;
+  ApplicationStatus: ApplicationStatus;
+  ApplyForJobInput: ApplyForJobInput;
   Auth: ResolverTypeWrapper<Auth>;
   AuthPayload: ResolverTypeWrapper<Omit<AuthPayload, 'user'> & { user: ResolversTypes['User'] }>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   Company: ResolverTypeWrapper<CompanyDocument>;
+  CreateJobInput: CreateJobInput;
   EmploymentType: EmploymentType;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Job: ResolverTypeWrapper<JobDocument>;
@@ -208,26 +311,45 @@ export type ResolversTypes = ResolversObject<{
   LoginInput: LoginInput;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
+  RegisterCompanyInput: RegisterCompanyInput;
   RegisterInput: RegisterInput;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
+  UpdateCompanyInput: UpdateCompanyInput;
+  UpdateJobInput: UpdateJobInput;
   User: ResolverTypeWrapper<UserDocument>;
   UserRole: UserRole;
 }>;
 
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = ResolversObject<{
+  Application: ApplicationDocument;
+  ApplyForJobInput: ApplyForJobInput;
   Auth: Auth;
   AuthPayload: Omit<AuthPayload, 'user'> & { user: ResolversParentTypes['User'] };
   Boolean: Scalars['Boolean']['output'];
   Company: CompanyDocument;
+  CreateJobInput: CreateJobInput;
   ID: Scalars['ID']['output'];
   Job: JobDocument;
   LoginInput: LoginInput;
   Mutation: Record<PropertyKey, never>;
   Query: Record<PropertyKey, never>;
+  RegisterCompanyInput: RegisterCompanyInput;
   RegisterInput: RegisterInput;
   String: Scalars['String']['output'];
+  UpdateCompanyInput: UpdateCompanyInput;
+  UpdateJobInput: UpdateJobInput;
   User: UserDocument;
+}>;
+
+export type ApplicationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Application'] = ResolversParentTypes['Application']> = ResolversObject<{
+  candidate?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
+  createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  job?: Resolver<ResolversTypes['Job'], ParentType, ContextType>;
+  message?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  status?: Resolver<ResolversTypes['ApplicationStatus'], ParentType, ContextType>;
+  updatedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 }>;
 
 export type AuthResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Auth'] = ResolversParentTypes['Auth']> = ResolversObject<{
@@ -262,14 +384,23 @@ export type JobResolvers<ContextType = GraphQLContext, ParentType extends Resolv
 
 export type MutationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = ResolversObject<{
   _empty?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  applyForJob?: Resolver<ResolversTypes['Application'], ParentType, ContextType, RequireFields<MutationApplyForJobArgs, 'input'>>;
+  createJob?: Resolver<ResolversTypes['Job'], ParentType, ContextType, RequireFields<MutationCreateJobArgs, 'input'>>;
+  deleteJob?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType, RequireFields<MutationDeleteJobArgs, 'id'>>;
   login?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationLoginArgs, 'input'>>;
   logout?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   register?: Resolver<ResolversTypes['AuthPayload'], ParentType, ContextType, RequireFields<MutationRegisterArgs, 'input'>>;
+  registerCompany?: Resolver<ResolversTypes['Company'], ParentType, ContextType, RequireFields<MutationRegisterCompanyArgs, 'input'>>;
+  updateCompany?: Resolver<ResolversTypes['Company'], ParentType, ContextType, RequireFields<MutationUpdateCompanyArgs, 'input'>>;
+  updateJob?: Resolver<ResolversTypes['Job'], ParentType, ContextType, RequireFields<MutationUpdateJobArgs, 'input'>>;
 }>;
 
 export type QueryResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = ResolversObject<{
   _empty?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   company?: Resolver<ResolversTypes['Company'], ParentType, ContextType, RequireFields<QueryCompanyArgs, 'id'>>;
+  getCurrentUser?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
+  getReceivedApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType, RequireFields<QueryGetReceivedApplicationsArgs, 'jobId'>>;
+  getSentApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType>;
   job?: Resolver<ResolversTypes['Job'], ParentType, ContextType, RequireFields<QueryJobArgs, 'id'>>;
   jobs?: Resolver<Maybe<Array<ResolversTypes['Job']>>, ParentType, ContextType>;
 }>;
@@ -282,6 +413,7 @@ export type UserResolvers<ContextType = GraphQLContext, ParentType extends Resol
 }>;
 
 export type Resolvers<ContextType = GraphQLContext> = ResolversObject<{
+  Application?: ApplicationResolvers<ContextType>;
   Auth?: AuthResolvers<ContextType>;
   AuthPayload?: AuthPayloadResolvers<ContextType>;
   Company?: CompanyResolvers<ContextType>;

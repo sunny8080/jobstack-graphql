@@ -1,0 +1,30 @@
+type Application {
+  id: ID!
+  job: Job!
+  candidate: User!
+  status: ApplicationStatus!
+  message: String
+  createdAt: String!
+  updatedAt: String!
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  REVIEWED
+  SHORTLISTED
+  REJECTED
+}
+
+input ApplyForJobInput {
+  jobId: ID!
+  message: String
+}
+
+extend type Query {
+  getSentApplications: [Application!]!
+  getReceivedApplications(jobId: ID!): [Application!]!
+}
+
+extend type Mutation {
+  applyForJob(input: ApplyForJobInput!): Application!
+}
