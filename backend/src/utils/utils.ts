@@ -38,3 +38,21 @@ export const requiresAuth = (user: UserDocument | null) => {
     throw new ApiError('Please login first', 'UNAUTHENTICATED');
   }
 };
+
+export const requiresEmployer = (user: UserDocument | null) => {
+  if (!user) {
+    throw new ApiError('Please login first', 'UNAUTHENTICATED');
+  }
+  if (user.role !== 'employer') {
+    throw new ApiError('Unauthorized access!', 'FORBIDDEN');
+  }
+};
+
+export const requiresCandidate = (user: UserDocument | null) => {
+  if (!user) {
+    throw new ApiError('Please login first', 'UNAUTHENTICATED');
+  }
+  if (user.role !== 'candidate') {
+    throw new ApiError('Unauthorized access!', 'FORBIDDEN');
+  }
+};

@@ -32,9 +32,7 @@ const jobResolver: Resolvers = {
 
   Job: {
     company: async (parent: JobDocument) => {
-      const company = await getCompanyById(parent.company.toString());
-      if (!company) throw new GraphQLError('Company not found');
-      return company;
+      return getCompanyById(parent.company.toString());
     },
     // employer: async (parent: JobDocument) => {
     //   return getUserById(parent.employer);

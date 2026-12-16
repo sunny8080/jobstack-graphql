@@ -5,6 +5,23 @@ type Company {
   description: String
 }
 
+input RegisterCompanyInput {
+  name: String!
+  website: String
+  description: String
+}
+
+input UpdateCompanyInput {
+  name: String
+  website: String
+  description: String
+}
+
 extend type Query {
   company(id: ID!): Company!
+}
+
+extend type Mutation {
+  registerCompany(input: RegisterCompanyInput!): Company!
+  updateCompany(input: UpdateCompanyInput!): Company!
 }

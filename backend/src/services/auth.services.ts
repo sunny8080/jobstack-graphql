@@ -76,7 +76,7 @@ export const loginUser = async (email: string, password: string) => {
       token,
     };
   } catch (error) {
-    if (error instanceof GraphQLError) {
+    if (error instanceof ApiError) {
       throw error;
     }
     throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
