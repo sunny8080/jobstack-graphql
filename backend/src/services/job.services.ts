@@ -1,9 +1,144 @@
+import { CreateJobInput, EmploymentType, UpdateJobInput } from '../generated/graphql.js';
+import { CompanyModel } from '../models/Company.model.js';
 import { JobModel } from '../models/Job.model.js';
+import { UserDocument } from '../models/User.model.js';
+import ApiError from '../utils/ApiError.js';
+import { requiresAuth, requiresEmployer } from '../utils/utils.js';
 
 export const getAllJobs = async () => {
   return JobModel.find({}).sort({ createdAt: -1 });
 };
 
-export const getJobById = async (jobId: string)=>{
-  return JobModel.findById(jobId);
-}
+export const getJobById = async (jobId: string) => {
+  const job = await JobModel.findById(jobId);
+  if (!job) throw new ApiError('Job not found', 'BAD_USER_INPUT');
+  return job;
+};
+
+export const createJob = async (input: CreateJobInput, user: UserDocument | null) => {
+  requiresAuth(user);
+  requiresEmployer(user);
+
+  try {
+    const title = input.title.trim();
+    const description = input.description.trim();
+    const location = input.location.trim();
+    const category = input.category.trim();
+    const salaryRange = input.salaryRange.trim();
+    const employmentType = input.employmentType;
+    if (!title || title.length > 160 || !description || !location || !category) {
+      throw new ApiError('Please provide valid job details', 'BAD_USER_INPUT');
+    }
+
+    let normalizedEmpType: 'full-time' | 'part-time' | 'contract' | 'internship';
+
+    if (employmentType === EmploymentType.FullTime) {
+      normalizedEmpType = 'full-time';
+    } else if (employmentType === EmploymentType.PartTime) {
+      normalizedEmpType = 'part-time';
+    } else if (employmentType === EmploymentType.Contract) {
+      normalizedEmpType = 'contract';
+    } else {
+      normalizedEmpType = 'internship';
+    }
+
+    const company = await CompanyModel.findOne({ owner: user!._id });
+    if (!company) {
+      throw new ApiError('Register a company before creating jobs', 'BAD_USER_INPUT');
+    }
+
+    return JobModel.create({
+      title,
+      description,
+      location,
+      employmentType: normalizedEmpType,
+      category,
+      salaryRange: salaryRange || undefined,
+      company: company._id,
+      employer: user!._id,
+    });
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};
+
+export const updateJob = async (input: UpdateJobInput, user: UserDocument | null) => {
+  requiresAuth(user);
+  requiresEmployer(user);
+
+  try {
+    const updates: Record<string, string> = {};
+    const jobId = input.id;
+
+    if (!jobId) {
+      throw new ApiError('Please select a job first', 'BAD_USER_INPUT');
+    }
+
+    if (input.title !== undefined && input.title !== null) {
+      const title = input.title.trim();
+      if (!title || title.length > 160) throw new ApiError('Please provide a valid job title', 'BAD_USER_INPUT');
+      updates.title = title;
+    }
+
+    if (input.description !== undefined && input.description !== null) {
+      const description = input.description.trim();
+      if (!description) throw new ApiError('Job description cannot be empty', 'BAD_USER_INPUT');
+      updates.description = description;
+    }
+
+    if (input.location !== undefined && input.location !== null) {
+      const location = input.location.trim();
+      if (!location) throw new ApiError('Job location cannot be empty', 'BAD_USER_INPUT');
+      updates.location = location;
+    }
+
+    if (input.employmentType !== undefined && input.employmentType !== null) {
+      updates.employmentType = input.employmentType.toLowerCase().replace('_', '-');
+    }
+
+    if (input.category !== undefined && input.category !== null) {
+      const category = input.category.trim();
+      if (!category) throw new ApiError('Job category cannot be empty', 'BAD_USER_INPUT');
+      updates.category = category;
+    }
+
+    if (input.salaryRange !== undefined && input.salaryRange !== null) {
+      updates.salaryRange = input.salaryRange.trim();
+    }
+
+    if (Object.keys(updates).length === 0) {
+      throw new ApiError('At least one field must be provided', 'BAD_USER_INPUT');
+    }
+
+    const job = await JobModel.findOneAndUpdate({ _id: jobId, employer: user!._id }, updates, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
+    if (!job) throw new ApiError('Job not found', 'NOT_FOUND');
+    return job;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};
+
+export const deleteJob = async (jobId: string, user: UserDocument | null) => {
+  requiresAuth(user);
+  requiresEmployer(user);
+
+  try {
+    const job = await JobModel.findOneAndDelete({ _id: jobId, employer: user!._id });
+    if (!job) throw new ApiError('Job not found', 'NOT_FOUND');
+    return 'Job deleted successfully';
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};

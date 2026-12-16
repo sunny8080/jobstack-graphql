@@ -50,7 +50,7 @@ const jobSchema = new Schema(
     status: {
       type: String,
       enum: ['opened', 'closed'],
-      default: 'open',
+      default: 'opened',
       index: true,
     },
   },

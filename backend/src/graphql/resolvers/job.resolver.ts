@@ -1,8 +1,7 @@
-import { GraphQLError } from 'graphql';
 import type { Resolvers } from '../../generated/graphql.js';
 import type { JobDocument } from '../../models/Job.model.js';
 import { getCompanyById } from '../../services/company.services.js';
-import { getAllJobs, getJobById } from '../../services/job.services.js';
+import { createJob, getAllJobs, getJobById, updateJob, deleteJob } from '../../services/job.services.js';
 
 const jobResolver: Resolvers = {
   // Enum resolver
@@ -24,9 +23,7 @@ const jobResolver: Resolvers = {
       return getAllJobs();
     },
     job: async (_parent, args) => {
-      const job = await getJobById(args.id);
-      if (!job) throw new GraphQLError('Job not found');
-      return job;
+      return getJobById(args.id);
     },
   },
 
@@ -37,6 +34,18 @@ const jobResolver: Resolvers = {
     // employer: async (parent: JobDocument) => {
     //   return getUserById(parent.employer);
     // },
+  },
+
+  Mutation: {
+    createJob: async (_, { input }, { user }) => {
+      return createJob(input, user);
+    },
+    updateJob: async (_, { input }, { user }) => {
+      return updateJob(input, user);
+    },
+    deleteJob: async (_, { id }, { user }) => {
+      return deleteJob(id, user);
+    },
   },
 };
 

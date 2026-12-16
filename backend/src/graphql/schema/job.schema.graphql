@@ -24,7 +24,32 @@ enum JobStatus {
   CLOSED
 }
 
+input CreateJobInput {
+  title: String!
+  description: String!
+  location: String!
+  employmentType: EmploymentType!
+  category: String!
+  salaryRange: String!
+}
+
+input UpdateJobInput {
+  id: ID!
+  title: String
+  description: String
+  location: String
+  employmentType: EmploymentType
+  category: String
+  salaryRange: String
+}
+
 extend type Query {
   jobs: [Job!]
   job(id: ID!): Job!
+}
+
+extend type Mutation {
+  createJob(input: CreateJobInput!): Job!
+  updateJob(input: UpdateJobInput!): Job!
+  deleteJob(id: ID!): String
 }
