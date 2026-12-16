@@ -211,9 +211,12 @@ export type UpdateJobInput = {
 
 export type User = {
   __typename?: 'User';
+  applications: Array<Maybe<Application>>;
+  company?: Maybe<Company>;
   email: Scalars['String']['output'];
   id: Scalars['ID']['output'];
   name: Scalars['String']['output'];
+  postedJobs: Array<Job>;
   role: UserRole;
 };
 
@@ -406,9 +409,12 @@ export type QueryResolvers<ContextType = GraphQLContext, ParentType extends Reso
 }>;
 
 export type UserResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['User'] = ResolversParentTypes['User']> = ResolversObject<{
+  applications?: Resolver<Array<Maybe<ResolversTypes['Application']>>, ParentType, ContextType>;
+  company?: Resolver<Maybe<ResolversTypes['Company']>, ParentType, ContextType>;
   email?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  postedJobs?: Resolver<Array<ResolversTypes['Job']>, ParentType, ContextType>;
   role?: Resolver<ResolversTypes['UserRole'], ParentType, ContextType>;
 }>;
 

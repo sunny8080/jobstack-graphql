@@ -92,3 +92,21 @@ export const updateCompany = async (input: UpdateCompanyInput, user: UserDocumen
   }
   return company;
 };
+
+export const getCurrentUserCompany = async (user: UserDocument | null) => {
+  try {
+    requiresAuth(user);
+    requiresEmployer(user);
+
+    const company = await CompanyModel.findOne({ owner: user!._id });
+    if (!company) {
+      throw new ApiError('Company not found', 'NOT_FOUND');
+    }
+    return company;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};

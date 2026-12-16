@@ -3,6 +3,9 @@ type User {
   name: String!
   email: String!
   role: UserRole!
+  applications: [Application]! # candidate dashboard
+  postedJobs: [Job!]! # Employer dashboard
+  company: Company # Employer dashboard
 }
 
 enum UserRole {
@@ -10,7 +13,7 @@ enum UserRole {
   EMPLOYER
 }
 
-# # Extend global Query type, so it's also Query
-# extend type Query {
-
-# }
+# Extend global Query type, so it's also Query
+extend type Query {
+  getCurrentUser: User!
+}

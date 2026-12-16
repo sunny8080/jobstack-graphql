@@ -142,3 +142,16 @@ export const deleteJob = async (jobId: string, user: UserDocument | null) => {
     throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
   }
 };
+
+export const getJobsPostedByCurrentEmployer = async (user: UserDocument | null) => {
+  try {
+    requiresAuth(user);
+    requiresEmployer(user);
+    return JobModel.find({ employer: user!._id }).sort({ createdAt: -1 });
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};
