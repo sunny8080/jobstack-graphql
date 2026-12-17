@@ -17,7 +17,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token');
   const { data, loading, error } = useQuery(GetCurrentUserDocument, token ? { fetchPolicy: 'network-only' } : skipToken);
 
-  const [userOverride, setUserOverride] = useState<GetCurrentUserQuery['getCurrentUser'] | null | undefined>(null);
+  const [userOverride, setUserOverride] = useState<GetCurrentUserQuery['getCurrentUser'] | null | undefined>(undefined);
 
   const user = userOverride !== undefined ? userOverride : (data?.getCurrentUser ?? null);
 
