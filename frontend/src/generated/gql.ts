@@ -14,12 +14,38 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  mutation ApplyForJob($input: ApplyForJobInput!) {\n    applyForJob(input: $input) {\n      id\n      job {\n        id\n        title\n        company {\n          id\n          name\n        }\n      }\n      status\n      createdAt\n    }\n  }\n": typeof types.ApplyForJobDocument,
+    "\n  mutation RegisterUser($input: RegisterInput!) {\n    register(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n": typeof types.RegisterUserDocument,
+    "\n  mutation LoginUser($input: LoginInput!) {\n    login(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n": typeof types.LoginUserDocument,
+    "\n  mutation LogoutUser {\n    logout\n  }\n": typeof types.LogoutUserDocument,
+    "\n  mutation RegisterCompany($input: RegisterCompanyInput!) {\n    registerCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n": typeof types.RegisterCompanyDocument,
+    "\n  mutation UpdateCompany($input: UpdateCompanyInput!) {\n    updateCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n": typeof types.UpdateCompanyDocument,
+    "\n  mutation CreateJob($input: CreateJobInput!) {\n    createJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": typeof types.CreateJobDocument,
+    "\n  mutation UpdateJob($input: UpdateJobInput!) {\n    updateJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": typeof types.UpdateJobDocument,
+    "\n  mutation DeleteJob($id: ID!) {\n    deleteJob(id: $id)\n  }\n": typeof types.DeleteJobDocument,
+    "\n  query GetSentApplications {\n    getSentApplications {\n      id\n      status\n      message\n      createdAt\n      job {\n        id\n        title\n        category\n        createdAt\n        company {\n          id\n          name\n          description\n          website\n        }\n      }\n    }\n  }\n": typeof types.GetSentApplicationsDocument,
+    "\n  query GetReceivedApplications($jobId: ID!) {\n    getReceivedApplications(jobId: $jobId) {\n      id\n      message\n      status\n      createdAt\n      updatedAt\n      candidate {\n        id\n        name\n        email\n      }\n      job {\n        id\n        title\n      }\n    }\n  }\n": typeof types.GetReceivedApplicationsDocument,
+    "\n  query GetCompany($id: ID!) {\n    company(id: $id) {\n      id\n      name\n      website\n      description\n    }\n  }\n": typeof types.GetCompanyDocument,
     "\n  query GetJobs {\n    jobs {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      description\n    }\n  }\n": typeof types.GetJobsDocument,
     "\n  query GetJob($id: ID!) {\n    job(id: $id) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": typeof types.GetJobDocument,
+    "\n  query GetCurrentUser {\n    getCurrentUser {\n      id\n      name\n      email\n      role\n\n      # company {\n      #   id\n      #   name\n      #   description\n      #   website\n      # }\n\n      # postedJobs {\n      #   id\n      #   title\n      #   createdAt\n      #   category\n      #   employmentType\n      # }\n\n      # applications {\n      #   id\n      #   createdAt\n      #   message\n      #   status\n      #   job {\n      #     id\n      #     title\n      #     company {\n      #       id\n      #       name\n      #     }\n      #   }\n      # }\n    }\n  }\n": typeof types.GetCurrentUserDocument,
 };
 const documents: Documents = {
+    "\n  mutation ApplyForJob($input: ApplyForJobInput!) {\n    applyForJob(input: $input) {\n      id\n      job {\n        id\n        title\n        company {\n          id\n          name\n        }\n      }\n      status\n      createdAt\n    }\n  }\n": types.ApplyForJobDocument,
+    "\n  mutation RegisterUser($input: RegisterInput!) {\n    register(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n": types.RegisterUserDocument,
+    "\n  mutation LoginUser($input: LoginInput!) {\n    login(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n": types.LoginUserDocument,
+    "\n  mutation LogoutUser {\n    logout\n  }\n": types.LogoutUserDocument,
+    "\n  mutation RegisterCompany($input: RegisterCompanyInput!) {\n    registerCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n": types.RegisterCompanyDocument,
+    "\n  mutation UpdateCompany($input: UpdateCompanyInput!) {\n    updateCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n": types.UpdateCompanyDocument,
+    "\n  mutation CreateJob($input: CreateJobInput!) {\n    createJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": types.CreateJobDocument,
+    "\n  mutation UpdateJob($input: UpdateJobInput!) {\n    updateJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": types.UpdateJobDocument,
+    "\n  mutation DeleteJob($id: ID!) {\n    deleteJob(id: $id)\n  }\n": types.DeleteJobDocument,
+    "\n  query GetSentApplications {\n    getSentApplications {\n      id\n      status\n      message\n      createdAt\n      job {\n        id\n        title\n        category\n        createdAt\n        company {\n          id\n          name\n          description\n          website\n        }\n      }\n    }\n  }\n": types.GetSentApplicationsDocument,
+    "\n  query GetReceivedApplications($jobId: ID!) {\n    getReceivedApplications(jobId: $jobId) {\n      id\n      message\n      status\n      createdAt\n      updatedAt\n      candidate {\n        id\n        name\n        email\n      }\n      job {\n        id\n        title\n      }\n    }\n  }\n": types.GetReceivedApplicationsDocument,
+    "\n  query GetCompany($id: ID!) {\n    company(id: $id) {\n      id\n      name\n      website\n      description\n    }\n  }\n": types.GetCompanyDocument,
     "\n  query GetJobs {\n    jobs {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      description\n    }\n  }\n": types.GetJobsDocument,
     "\n  query GetJob($id: ID!) {\n    job(id: $id) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n": types.GetJobDocument,
+    "\n  query GetCurrentUser {\n    getCurrentUser {\n      id\n      name\n      email\n      role\n\n      # company {\n      #   id\n      #   name\n      #   description\n      #   website\n      # }\n\n      # postedJobs {\n      #   id\n      #   title\n      #   createdAt\n      #   category\n      #   employmentType\n      # }\n\n      # applications {\n      #   id\n      #   createdAt\n      #   message\n      #   status\n      #   job {\n      #     id\n      #     title\n      #     company {\n      #       id\n      #       name\n      #     }\n      #   }\n      # }\n    }\n  }\n": types.GetCurrentUserDocument,
 };
 
 /**
@@ -39,11 +65,63 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
+export function graphql(source: "\n  mutation ApplyForJob($input: ApplyForJobInput!) {\n    applyForJob(input: $input) {\n      id\n      job {\n        id\n        title\n        company {\n          id\n          name\n        }\n      }\n      status\n      createdAt\n    }\n  }\n"): (typeof documents)["\n  mutation ApplyForJob($input: ApplyForJobInput!) {\n    applyForJob(input: $input) {\n      id\n      job {\n        id\n        title\n        company {\n          id\n          name\n        }\n      }\n      status\n      createdAt\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation RegisterUser($input: RegisterInput!) {\n    register(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation RegisterUser($input: RegisterInput!) {\n    register(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation LoginUser($input: LoginInput!) {\n    login(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n"): (typeof documents)["\n  mutation LoginUser($input: LoginInput!) {\n    login(input: $input) {\n      token\n      user {\n        id\n        name\n        email\n        role\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation LogoutUser {\n    logout\n  }\n"): (typeof documents)["\n  mutation LogoutUser {\n    logout\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation RegisterCompany($input: RegisterCompanyInput!) {\n    registerCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n"): (typeof documents)["\n  mutation RegisterCompany($input: RegisterCompanyInput!) {\n    registerCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateCompany($input: UpdateCompanyInput!) {\n    updateCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateCompany($input: UpdateCompanyInput!) {\n    updateCompany(input: $input) {\n      id\n      name\n      website\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation CreateJob($input: CreateJobInput!) {\n    createJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"): (typeof documents)["\n  mutation CreateJob($input: CreateJobInput!) {\n    createJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateJob($input: UpdateJobInput!) {\n    updateJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateJob($input: UpdateJobInput!) {\n    updateJob(input: $input) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation DeleteJob($id: ID!) {\n    deleteJob(id: $id)\n  }\n"): (typeof documents)["\n  mutation DeleteJob($id: ID!) {\n    deleteJob(id: $id)\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetSentApplications {\n    getSentApplications {\n      id\n      status\n      message\n      createdAt\n      job {\n        id\n        title\n        category\n        createdAt\n        company {\n          id\n          name\n          description\n          website\n        }\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetSentApplications {\n    getSentApplications {\n      id\n      status\n      message\n      createdAt\n      job {\n        id\n        title\n        category\n        createdAt\n        company {\n          id\n          name\n          description\n          website\n        }\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetReceivedApplications($jobId: ID!) {\n    getReceivedApplications(jobId: $jobId) {\n      id\n      message\n      status\n      createdAt\n      updatedAt\n      candidate {\n        id\n        name\n        email\n      }\n      job {\n        id\n        title\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetReceivedApplications($jobId: ID!) {\n    getReceivedApplications(jobId: $jobId) {\n      id\n      message\n      status\n      createdAt\n      updatedAt\n      candidate {\n        id\n        name\n        email\n      }\n      job {\n        id\n        title\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetCompany($id: ID!) {\n    company(id: $id) {\n      id\n      name\n      website\n      description\n    }\n  }\n"): (typeof documents)["\n  query GetCompany($id: ID!) {\n    company(id: $id) {\n      id\n      name\n      website\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
 export function graphql(source: "\n  query GetJobs {\n    jobs {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      description\n    }\n  }\n"): (typeof documents)["\n  query GetJobs {\n    jobs {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      description\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query GetJob($id: ID!) {\n    job(id: $id) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"): (typeof documents)["\n  query GetJob($id: ID!) {\n    job(id: $id) {\n      id\n      title\n      location\n      employmentType\n      category\n      salaryRange\n      company {\n        id\n        name\n        website\n        description\n      }\n      status\n      createdAt\n      updatedAt\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetCurrentUser {\n    getCurrentUser {\n      id\n      name\n      email\n      role\n\n      # company {\n      #   id\n      #   name\n      #   description\n      #   website\n      # }\n\n      # postedJobs {\n      #   id\n      #   title\n      #   createdAt\n      #   category\n      #   employmentType\n      # }\n\n      # applications {\n      #   id\n      #   createdAt\n      #   message\n      #   status\n      #   job {\n      #     id\n      #     title\n      #     company {\n      #       id\n      #       name\n      #     }\n      #   }\n      # }\n    }\n  }\n"): (typeof documents)["\n  query GetCurrentUser {\n    getCurrentUser {\n      id\n      name\n      email\n      role\n\n      # company {\n      #   id\n      #   name\n      #   description\n      #   website\n      # }\n\n      # postedJobs {\n      #   id\n      #   title\n      #   createdAt\n      #   category\n      #   employmentType\n      # }\n\n      # applications {\n      #   id\n      #   createdAt\n      #   message\n      #   status\n      #   job {\n      #     id\n      #     title\n      #     company {\n      #       id\n      #       name\n      #     }\n      #   }\n      # }\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};
