@@ -3,9 +3,9 @@ import { GetCurrentUserDocument, type GetCurrentUserQuery } from '../generated/g
 import { skipToken, useQuery } from '@apollo/client/react';
 
 type AuthContextType = {
-  user: GetCurrentUserQuery['getCurrentUser'] | null;
+  user: GetCurrentUserQuery['getCurrentUser'] | null | undefined;
   loading: boolean;
-  setUser: React.Dispatch<React.SetStateAction<GetCurrentUserQuery['getCurrentUser'] | null>>;
+  setUser: React.Dispatch<React.SetStateAction<GetCurrentUserQuery['getCurrentUser'] | null | undefined>>;
 };
 export const AuthContext = createContext<AuthContextType>({
   user: null,
@@ -16,7 +16,10 @@ export const AuthContext = createContext<AuthContextType>({
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token');
   const { data, loading, error } = useQuery(GetCurrentUserDocument, token ? { fetchPolicy: 'network-only' } : skipToken);
-  const [user, setUser] = useState(data?.getCurrentUser ?? null);
+
+  const [userOverride, setUserOverride] = useState<GetCurrentUserQuery['getCurrentUser'] | null | undefined>(null);
+
+  const user = userOverride !== undefined ? userOverride : (data?.getCurrentUser ?? null);
 
   if (error) {
     localStorage.removeItem('token');
@@ -24,7 +27,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     window.location.reload();
   }
 
-  return <AuthContext.Provider value={{ user, loading, setUser }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, setUser: setUserOverride }}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => useContext(AuthContext);
