@@ -33,7 +33,7 @@ function App() {
       )}
 
       <Routes>
-        <Route path="/" element={<Homepage />} />
+        <Route path="/" element={<Homepage setModal={setModal} />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />
         {/* <Route path="/dashboard" element={<Dashboard />} /> */}
         {/* <Route path="/dashboard/jobs/create" element={<CreateJob />} /> */}

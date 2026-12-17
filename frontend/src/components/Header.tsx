@@ -1,19 +1,28 @@
 import { Link, useLocation, useNavigate } from 'react-router';
 import BrandMark from './BrandMark';
-import type { UserInterface } from '../types/user.types';
-import { getCurrentUser } from '../utils/utils';
+import { useAuth } from '../context/AuthContext';
+import { useApolloClient, useMutation } from '@apollo/client/react';
+import { LogoutUserDocument } from '../generated/graphql';
 
 type Props = {
   setModal: React.Dispatch<React.SetStateAction<'' | 'login' | 'signup' | 'job-form'>>;
 };
 
 function Header({ setModal }: Props) {
-  const user: UserInterface | null = getCurrentUser();
+  const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+  const client = useApolloClient();
+  const [logoutMutate] = useMutation(LogoutUserDocument);
 
-  const onSignOut = async () => {};
+  const onSignOut = async () => {
+    await logoutMutate();
+    localStorage.removeItem('token');
+    await client.clearStore();
+    setUser(null);
+    navigate('/');
+  };
 
   return (
     <header className="topbar">

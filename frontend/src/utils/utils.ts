@@ -1,15 +1,4 @@
 import type { EmploymentType } from '../types/job.types';
-import type { UserInterface } from '../types/user.types';
-
-export const getCurrentUser = (): UserInterface | null => {
-  return null;
-  return {
-    id: '',
-    name: 'asd',
-    email: 'asdfa',
-    role: 'CANDIDATE',
-  };
-};
 
 export const formatDateIST = (timestamp: string): string => {
   const date = new Date(Number(timestamp));

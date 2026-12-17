@@ -2,22 +2,24 @@ import { useState } from 'react';
 import Footer from '../components/Footer';
 import { JobCard } from '../components/JobCard';
 import Icon from '../components/Icon';
-import { getCurrentUser } from '../utils/utils';
 import { useNavigate } from 'react-router';
 
 import { useQuery } from '@apollo/client/react';
 import { GetJobsDocument } from '../generated/graphql';
+import { useAuth } from '../context/AuthContext';
 
-const Homepage = () => {
+type Props = {
+  setModal: React.Dispatch<React.SetStateAction<'' | 'login' | 'signup' | 'job-form'>>;
+};
+
+const Homepage = ({ setModal }: Props) => {
   const [search, setSearch] = useState('');
-  const user = getCurrentUser();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // const { loading, data } = useQuery(GET_JOBS);
   const { loading, data } = useQuery(GetJobsDocument);
   const jobs = data?.jobs || [];
-
-  const onSignUp = () => {};
 
   return (
     <>
@@ -210,8 +212,8 @@ const Homepage = () => {
             </h2>
             <p>Meet your next great teammate on Jobstack.</p>
           </div>
-          <button className="button button-light" onClick={() => (user?.role === 'EMPLOYER' ? navigate('/dashboard') : onSignUp)}>
-            Post a job <span>↗</span>
+          <button className="button button-light" onClick={() => (user?.role === 'EMPLOYER' ? navigate('/dashboard') : setModal('signup'))}>
+            {user?.role === 'EMPLOYER' ? 'Post a job' : 'Apply for a job'} <span>↗</span>
           </button>
           <div className="banner-decoration">✳</div>
         </section>
