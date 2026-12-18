@@ -43,3 +43,36 @@ export const GET_RECEIVED_APPLICATION = graphql(`
     }
   }
 `);
+
+export const GET_APPLICATIONS = graphql(`
+  query GetApplications($jobId: ID!) {
+    getApplications(jobId: $jobId) {
+      job {
+        id
+        location
+        status
+        title
+        description
+        createdAt
+        category
+        employmentType
+        salaryRange
+        company {
+          id
+          name
+        }
+      }
+      applications {
+        id
+        status
+        createdAt
+        updatedAt
+        candidate {
+          id
+          email
+          name
+        }
+      }
+    }
+  }
+`);

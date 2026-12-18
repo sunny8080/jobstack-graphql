@@ -81,3 +81,23 @@ export const applyForJob = async (input: ApplyForJobInput, user: UserDocument | 
     throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
   }
 };
+
+export const getApplications = async (jobId: string, user: UserDocument | null) => {
+  try {
+    requiresAuth(user);
+    requiresEmployer(user);
+
+    const job = await JobModel.findOne({ _id: jobId, employer: user!._id });
+    if (!job) {
+      throw new ApiError('Job not found', 'NOT_FOUND');
+    }
+
+    const applications = await ApplicationModel.find({ job: job._id }).sort({ createdAt: -1 });
+    return { job, applications };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
+};

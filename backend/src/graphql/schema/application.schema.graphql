@@ -20,9 +20,15 @@ input ApplyForJobInput {
   message: String
 }
 
+type GetApplicationsResType {
+  job: Job!
+  applications: [Application!]!
+}
+
 extend type Query {
   getSentApplications: [Application!]!
   getReceivedApplications(jobId: ID!): [Application!]!
+  getApplications(jobId: ID!): GetApplicationsResType!
 }
 
 extend type Mutation {

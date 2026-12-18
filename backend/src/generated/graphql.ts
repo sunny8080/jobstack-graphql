@@ -75,6 +75,12 @@ export enum EmploymentType {
   PartTime = 'part-time'
 }
 
+export type GetApplicationsResType = {
+  __typename?: 'GetApplicationsResType';
+  applications: Array<Application>;
+  job: Job;
+};
+
 export type Job = {
   __typename?: 'Job';
   applicationCount?: Maybe<Scalars['Int']['output']>;
@@ -160,6 +166,7 @@ export type Query = {
   __typename?: 'Query';
   _empty?: Maybe<Scalars['String']['output']>;
   company: Company;
+  getApplications: GetApplicationsResType;
   getCurrentUser: User;
   getReceivedApplications: Array<Application>;
   getSentApplications: Array<Application>;
@@ -170,6 +177,11 @@ export type Query = {
 
 export type QueryCompanyArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryGetApplicationsArgs = {
+  jobId: Scalars['ID']['input'];
 };
 
 
@@ -310,6 +322,7 @@ export type ResolversTypes = ResolversObject<{
   Company: ResolverTypeWrapper<CompanyDocument>;
   CreateJobInput: CreateJobInput;
   EmploymentType: EmploymentType;
+  GetApplicationsResType: ResolverTypeWrapper<Omit<GetApplicationsResType, 'applications' | 'job'> & { applications: Array<ResolversTypes['Application']>, job: ResolversTypes['Job'] }>;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   Job: ResolverTypeWrapper<JobResolverParent>;
@@ -335,6 +348,7 @@ export type ResolversParentTypes = ResolversObject<{
   Boolean: Scalars['Boolean']['output'];
   Company: CompanyDocument;
   CreateJobInput: CreateJobInput;
+  GetApplicationsResType: Omit<GetApplicationsResType, 'applications' | 'job'> & { applications: Array<ResolversParentTypes['Application']>, job: ResolversParentTypes['Job'] };
   ID: Scalars['ID']['output'];
   Int: Scalars['Int']['output'];
   Job: JobResolverParent;
@@ -377,6 +391,11 @@ export type CompanyResolvers<ContextType = GraphQLContext, ParentType extends Re
 
 export type EmploymentTypeResolvers = { CONTRACT: 'contract', FULL_TIME: 'full-time', INTERNSHIP: 'internship', PART_TIME: 'part-time' };
 
+export type GetApplicationsResTypeResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['GetApplicationsResType'] = ResolversParentTypes['GetApplicationsResType']> = ResolversObject<{
+  applications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType>;
+  job?: Resolver<ResolversTypes['Job'], ParentType, ContextType>;
+}>;
+
 export type JobResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Job'] = ResolversParentTypes['Job']> = ResolversObject<{
   applicationCount?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   category?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
@@ -409,6 +428,7 @@ export type MutationResolvers<ContextType = GraphQLContext, ParentType extends R
 export type QueryResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = ResolversObject<{
   _empty?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   company?: Resolver<ResolversTypes['Company'], ParentType, ContextType, RequireFields<QueryCompanyArgs, 'id'>>;
+  getApplications?: Resolver<ResolversTypes['GetApplicationsResType'], ParentType, ContextType, RequireFields<QueryGetApplicationsArgs, 'jobId'>>;
   getCurrentUser?: Resolver<ResolversTypes['User'], ParentType, ContextType>;
   getReceivedApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType, RequireFields<QueryGetReceivedApplicationsArgs, 'jobId'>>;
   getSentApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType>;
@@ -432,6 +452,7 @@ export type Resolvers<ContextType = GraphQLContext> = ResolversObject<{
   AuthPayload?: AuthPayloadResolvers<ContextType>;
   Company?: CompanyResolvers<ContextType>;
   EmploymentType?: EmploymentTypeResolvers;
+  GetApplicationsResType?: GetApplicationsResTypeResolvers<ContextType>;
   Job?: JobResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;

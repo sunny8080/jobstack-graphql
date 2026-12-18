@@ -10,6 +10,7 @@ import AuthModal from './components/AuthModal';
 import JobFormModal from './components/JobFormModal';
 import Dashboard from './Pages/Dashboard';
 import type { JobInterface } from './types/job.types';
+import ViewApplications from './Pages/ViewApplications';
 
 function App() {
   const [modal, setModal] = useState<'login' | 'signup' | 'job-form' | ''>('');
@@ -39,6 +40,7 @@ function App() {
         <Route path="/" element={<Homepage setModal={setModal} />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />
         <Route path="/dashboard" element={<Dashboard setModal={setModal} setEditingJob={setEditingJob} />} />
+        <Route path="/view-applications/:jobId" element={<ViewApplications setModal={setModal} setEditingJob={setEditingJob} />} />
 
         <Route path="*" element={<PageNotFound />} />
       </Routes>

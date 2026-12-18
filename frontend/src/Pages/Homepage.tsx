@@ -18,8 +18,10 @@ const Homepage = ({ setModal }: Props) => {
   const navigate = useNavigate();
 
   // const { loading, data } = useQuery(GET_JOBS);
-  const { loading, data } = useQuery<GetJobsQuery | undefined>(GetJobsDocument);
+  const { loading, data } = useQuery(GetJobsDocument);
   const jobs = data?.jobs || [];
+
+  // TODO - add pagination in jobs list
 
   return (
     <>

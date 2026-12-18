@@ -178,12 +178,7 @@ const Dashboard = ({ setModal, setEditingJob }: Props) => {
                     </div>
                   </div>
                   <span className="applicant-count">{job.applicationCount} applicants</span>
-                  <button
-                    className="button button-outline compact"
-                    onClick={() => {
-                      // setSelectedJob(job);
-                      // setPage('employer-detail');
-                    }}>
+                  <button className="button button-outline compact" onClick={() => navigate(`/view-applications/${job.id}`)}>
                     View applicants
                   </button>
                   <button
