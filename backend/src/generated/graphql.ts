@@ -1,5 +1,5 @@
 import { GraphQLResolveInfo } from 'graphql';
-import { JobDocument } from './../models/Job.model.js';
+import { JobResolverParent } from './../types/job.types.js';
 import { CompanyDocument } from './../models/Company.model.js';
 import { UserDocument } from './../models/User.model.js';
 import { ApplicationDocument } from './../models/Application.model.js';
@@ -64,25 +64,27 @@ export type CreateJobInput = {
   description: Scalars['String']['input'];
   employmentType: EmploymentType;
   location: Scalars['String']['input'];
-  salaryRange: Scalars['String']['input'];
+  salaryRange?: InputMaybe<Scalars['String']['input']>;
   title: Scalars['String']['input'];
 };
 
 export enum EmploymentType {
-  Contract = 'CONTRACT',
-  FullTime = 'FULL_TIME',
-  Internship = 'INTERNSHIP',
-  PartTime = 'PART_TIME'
+  Contract = 'contract',
+  FullTime = 'full-time',
+  Internship = 'internship',
+  PartTime = 'part-time'
 }
 
 export type Job = {
   __typename?: 'Job';
+  applicationCount?: Maybe<Scalars['Int']['output']>;
   category: Scalars['String']['output'];
   company: Company;
   createdAt: Scalars['String']['output'];
   description: Scalars['String']['output'];
   employmentType: EmploymentType;
   id: Scalars['ID']['output'];
+  isApplied?: Maybe<Scalars['Boolean']['output']>;
   location: Scalars['String']['output'];
   salaryRange?: Maybe<Scalars['String']['output']>;
   status: JobStatus;
@@ -309,7 +311,8 @@ export type ResolversTypes = ResolversObject<{
   CreateJobInput: CreateJobInput;
   EmploymentType: EmploymentType;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
-  Job: ResolverTypeWrapper<JobDocument>;
+  Int: ResolverTypeWrapper<Scalars['Int']['output']>;
+  Job: ResolverTypeWrapper<JobResolverParent>;
   JobStatus: JobStatus;
   LoginInput: LoginInput;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
@@ -333,7 +336,8 @@ export type ResolversParentTypes = ResolversObject<{
   Company: CompanyDocument;
   CreateJobInput: CreateJobInput;
   ID: Scalars['ID']['output'];
-  Job: JobDocument;
+  Int: Scalars['Int']['output'];
+  Job: JobResolverParent;
   LoginInput: LoginInput;
   Mutation: Record<PropertyKey, never>;
   Query: Record<PropertyKey, never>;
@@ -371,13 +375,17 @@ export type CompanyResolvers<ContextType = GraphQLContext, ParentType extends Re
   website?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
 }>;
 
+export type EmploymentTypeResolvers = { CONTRACT: 'contract', FULL_TIME: 'full-time', INTERNSHIP: 'internship', PART_TIME: 'part-time' };
+
 export type JobResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Job'] = ResolversParentTypes['Job']> = ResolversObject<{
+  applicationCount?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
   category?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   company?: Resolver<ResolversTypes['Company'], ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   description?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   employmentType?: Resolver<ResolversTypes['EmploymentType'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  isApplied?: Resolver<Maybe<ResolversTypes['Boolean']>, ParentType, ContextType>;
   location?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   salaryRange?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   status?: Resolver<ResolversTypes['JobStatus'], ParentType, ContextType>;
@@ -423,6 +431,7 @@ export type Resolvers<ContextType = GraphQLContext> = ResolversObject<{
   Auth?: AuthResolvers<ContextType>;
   AuthPayload?: AuthPayloadResolvers<ContextType>;
   Company?: CompanyResolvers<ContextType>;
+  EmploymentType?: EmploymentTypeResolvers;
   Job?: JobResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;

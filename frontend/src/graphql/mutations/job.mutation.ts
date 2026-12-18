@@ -13,6 +13,8 @@ export const CREATE_JOB = graphql(`
       createdAt
       updatedAt
       description
+      applicationCount
+      isApplied
     }
   }
 `);
@@ -30,6 +32,7 @@ export const UPDATE_JOB = graphql(`
       createdAt
       updatedAt
       description
+      applicationCount
     }
   }
 `);

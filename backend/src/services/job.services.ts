@@ -1,4 +1,5 @@
 import { CreateJobInput, EmploymentType, UpdateJobInput } from '../generated/graphql.js';
+import { ApplicationModel } from '../models/Application.model.js';
 import { CompanyModel } from '../models/Company.model.js';
 import { JobModel } from '../models/Job.model.js';
 import { UserDocument } from '../models/User.model.js';
@@ -9,10 +10,29 @@ export const getAllJobs = async () => {
   return JobModel.find({}).sort({ createdAt: -1 });
 };
 
-export const getJobById = async (jobId: string) => {
-  const job = await JobModel.findById(jobId);
-  if (!job) throw new ApiError('Job not found', 'BAD_USER_INPUT');
-  return job;
+export const getJobById = async (jobId: string, user: UserDocument | null) => {
+  try {
+    const job = await JobModel.findById(jobId);
+    if (!job) throw new ApiError('Job not found', 'BAD_USER_INPUT');
+
+    //   const job = {
+    //   ...createdJob.toObject(),
+    //   applicationCount: 0,
+    // };
+
+    const isApplied = user?.role === 'candidate' ? Boolean(await ApplicationModel.exists({ job: job._id, candidate: user._id })) : undefined;
+
+    let normJob = {
+      ...job.toObject(),
+      ...(isApplied && { isApplied }),
+    };
+    return normJob;
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
 };
 
 export const createJob = async (input: CreateJobInput, user: UserDocument | null) => {
@@ -24,22 +44,10 @@ export const createJob = async (input: CreateJobInput, user: UserDocument | null
     const description = input.description.trim();
     const location = input.location.trim();
     const category = input.category.trim();
-    const salaryRange = input.salaryRange.trim();
+    const salaryRange = input.salaryRange?.trim();
     const employmentType = input.employmentType;
     if (!title || title.length > 160 || !description || !location || !category) {
       throw new ApiError('Please provide valid job details', 'BAD_USER_INPUT');
-    }
-
-    let normalizedEmpType: 'full-time' | 'part-time' | 'contract' | 'internship';
-
-    if (employmentType === EmploymentType.FullTime) {
-      normalizedEmpType = 'full-time';
-    } else if (employmentType === EmploymentType.PartTime) {
-      normalizedEmpType = 'part-time';
-    } else if (employmentType === EmploymentType.Contract) {
-      normalizedEmpType = 'contract';
-    } else {
-      normalizedEmpType = 'internship';
     }
 
     const company = await CompanyModel.findOne({ owner: user!._id });
@@ -47,16 +55,23 @@ export const createJob = async (input: CreateJobInput, user: UserDocument | null
       throw new ApiError('Register a company before creating jobs', 'BAD_USER_INPUT');
     }
 
-    return JobModel.create({
+    const createdJob = await JobModel.create({
       title,
       description,
       location,
-      employmentType: normalizedEmpType,
+      employmentType,
       category,
       salaryRange: salaryRange || undefined,
       company: company._id,
       employer: user!._id,
     });
+
+    const job = {
+      ...createdJob.toObject(),
+      applicationCount: 0,
+    };
+
+    return job;
   } catch (error) {
     if (error instanceof ApiError) {
       throw error;
@@ -147,7 +162,40 @@ export const getJobsPostedByCurrentEmployer = async (user: UserDocument | null) 
   try {
     requiresAuth(user);
     requiresEmployer(user);
-    return JobModel.find({ employer: user!._id }).sort({ createdAt: -1 });
+
+    // fetch jobs posted by current user
+    const jobs = await JobModel.aggregate([
+      {
+        $match: {
+          // posted by current user
+          employer: user!._id,
+        },
+      },
+      {
+        $lookup: {
+          // fetch all applications for a job and name this value as applications
+          from: 'applications',
+          localField: '_id',
+          foreignField: 'job',
+          as: 'applications',
+        },
+      },
+      {
+        // add new field applicationCount for the size of application array
+        $addFields: {
+          applicationCount: {
+            $size: '$applications',
+          },
+        },
+      },
+      {
+        // remove applications field, as we want only count
+        $project: {
+          applications: 0,
+        },
+      },
+    ]).sort({ createdAt: -1 });
+    return jobs;
   } catch (error) {
     if (error instanceof ApiError) {
       throw error;

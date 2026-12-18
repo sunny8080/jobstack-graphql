@@ -7,6 +7,9 @@ const config: CodegenConfig = {
   generates: {
     './src/generated/': {
       preset: 'client',
+      config: {
+        useTypeImports: true,
+      },
     },
   },
   watch: true,

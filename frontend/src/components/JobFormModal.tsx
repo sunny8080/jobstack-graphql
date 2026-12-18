@@ -1,20 +1,95 @@
-import React, { useState } from 'react';
+import React, { useRef } from 'react';
 import type { JobInterface } from '../types/job.types';
+import { useMutation } from '@apollo/client/react';
+import { CreateJobDocument, DeleteJobDocument, UpdateJobDocument, type EmploymentType } from '../generated/graphql';
 
 type Props = {
   setModal: React.Dispatch<React.SetStateAction<'' | 'login' | 'signup' | 'job-form'>>;
+  editingJob: JobInterface | null;
+  setEditingJob: React.Dispatch<React.SetStateAction<JobInterface | null>>;
 };
 
-const JobFormModal = ({ setModal }: Props) => {
-  const [editingJob, setEditingJob] = useState<JobInterface | null>(null);
-  const onSaveJob = () => {};
+const isEmploymentType = (value: string): value is EmploymentType => ['FULL_TIME', 'PART_TIME', 'CONTRACT', 'INTERNSHIP'].includes(value);
+
+const JobFormModal = ({ setModal, editingJob, setEditingJob }: Props) => {
+  const [createJobMutate, { loading: createLoading }] = useMutation(CreateJobDocument);
+  const [updateJobMutate, { loading: updateLoading }] = useMutation(UpdateJobDocument);
+  const [deleteJobMutate, { loading: deleteLoading }] = useMutation(DeleteJobDocument);
+  const loading = createLoading || updateLoading;
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const onSaveJob = async (e: React.SubmitEvent) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget as HTMLFormElement);
+    const title = formData.get('title')?.toString();
+    const description = formData.get('description')?.toString();
+    const location = formData.get('location')?.toString();
+    const employmentType = formData.get('employmentType')?.toString();
+    const category = formData.get('category')?.toString();
+    const salaryRange = formData.get('salaryRange')?.toString();
+
+    if (!(title && description && location && employmentType && category && isEmploymentType(employmentType))) {
+      alert('Some data are missing!');
+      return;
+    }
+
+    try {
+      const input = { title, description, location, employmentType, category, salaryRange };
+      const res = editingJob
+        ? await updateJobMutate({
+            variables: {
+              input: {
+                ...input,
+                id: editingJob.id,
+              },
+            },
+          })
+        : await createJobMutate({
+            variables: {
+              input,
+            },
+          });
+
+      if (res.data) {
+        // TODO - update caching for jobs
+        setModal('');
+        setEditingJob(null);
+        formRef.current?.reset();
+      }
+    } catch (error) {
+      // do nothing
+    }
+  };
+
+  const onDeleteJob = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.preventDefault();
+    if (!editingJob?.id) return;
+
+    try {
+      const res = await deleteJobMutate({
+        variables: {
+          id: editingJob.id,
+        },
+      });
+      if (res.data?.deleteJob) {
+        // TODO - update cache
+        setModal('');
+        setEditingJob(null);
+        // alert(res.data.deleteJob);
+      }
+    } catch (error: any) {
+      alert(error?.errors[0]?.message);
+      // do nothing
+    }
+  };
 
   return (
     <>
       <div className="eyebrow muted">{editingJob ? 'MAKE A CHANGE' : 'MEET YOUR NEXT GREAT HIRE'}</div>
       <h2>{editingJob ? 'Update your job post.' : 'Post a new role.'}</h2>
       <p className="modal-subtitle">The right person is out there. Tell them a little about the work.</p>
-      <form className="modal-form job-editor" onSubmit={onSaveJob}>
+
+      <form className="modal-form job-editor" onSubmit={onSaveJob} ref={formRef}>
         <label>
           Job title
           <input name="title" placeholder="e.g. Product Designer" defaultValue={editingJob?.title} required />
@@ -27,7 +102,7 @@ const JobFormModal = ({ setModal }: Props) => {
 
           <label>
             Salary range
-            <input name="salary" placeholder="$120k – $160k" defaultValue={editingJob?.salaryRange} required />
+            <input name="salaryRange" placeholder="$120k - $160k" defaultValue={editingJob?.salaryRange} />
           </label>
         </div>
         <div className="form-pair">
@@ -44,11 +119,11 @@ const JobFormModal = ({ setModal }: Props) => {
 
           <label>
             Job type
-            <select name="type" defaultValue={editingJob?.employmentType || 'Full time'}>
-              <option>Full time</option>
-              <option>Part time</option>
-              <option>Contract</option>
-              <option>Internship</option>
+            <select name="employmentType" defaultValue={editingJob?.employmentType || 'FULL_TIME'}>
+              <option value="FULL_TIME">Full time</option>
+              <option value="PART_TIME">Part time</option>
+              <option value="CONTRACT">Contract</option>
+              <option value="INTERNSHIP">Internship</option>
             </select>
           </label>
         </div>
@@ -57,19 +132,15 @@ const JobFormModal = ({ setModal }: Props) => {
           About the role
           <textarea name="description" rows={5} placeholder="What will they work on?" defaultValue={editingJob?.description} required />
         </label>
-        <button className="button button-purple full-button" type="submit">
-          {editingJob ? 'Save changes' : 'Publish job'} <span>↗</span>
+
+        <button className="button button-purple full-button" type="submit" disabled={loading}>
+          {loading ? (editingJob ? 'Saving changes...' : 'Publishing job...') : editingJob ? 'Save changes' : 'Publish job'}
+          <span>↗</span>
         </button>
+
         {editingJob && (
-          <button
-            className="button button-danger full-button"
-            type="button"
-            onClick={() => {
-              setModal('');
-              setEditingJob(null);
-              // notify('Job post deleted.');
-            }}>
-            Delete this job
+          <button className="button button-danger full-button mt-4" type="button" onClick={onDeleteJob}>
+            {deleteLoading ? 'Deleting this job...' : 'Delete this job'}
           </button>
         )}
       </form>

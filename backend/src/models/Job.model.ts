@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType } from 'mongoose';
+import { HydratedDocument, Schema, model, type InferSchemaType } from 'mongoose';
 
 const jobSchema = new Schema(
   {
@@ -59,5 +59,5 @@ const jobSchema = new Schema(
 
 jobSchema.index({ title: 'text', description: 'text', category: 'text' });
 
-export type JobDocument = InferSchemaType<typeof jobSchema>;
+export type JobDocument = HydratedDocument<InferSchemaType<typeof jobSchema>>;
 export const JobModel = model('Job', jobSchema);

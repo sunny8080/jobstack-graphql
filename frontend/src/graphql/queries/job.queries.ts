@@ -41,6 +41,7 @@ export const GET_JOB = graphql(`
       createdAt
       updatedAt
       description
+      isApplied
     }
   }
 `);

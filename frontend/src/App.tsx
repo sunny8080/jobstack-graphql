@@ -8,9 +8,12 @@ import { useState } from 'react';
 import Icon from './components/Icon';
 import AuthModal from './components/AuthModal';
 import JobFormModal from './components/JobFormModal';
+import Dashboard from './Pages/Dashboard';
+import type { JobInterface } from './types/job.types';
 
 function App() {
   const [modal, setModal] = useState<'login' | 'signup' | 'job-form' | ''>('');
+  const [editingJob, setEditingJob] = useState<JobInterface | null>(null);
 
   return (
     <div className="app-shell">
@@ -27,7 +30,7 @@ function App() {
               <Icon name="close" />
             </button>
             {(modal === 'login' || modal === 'signup') && <AuthModal modal={modal} setModal={setModal} />}
-            {modal === 'job-form' && <JobFormModal setModal={setModal} />}
+            {modal === 'job-form' && <JobFormModal setModal={setModal} editingJob={editingJob} setEditingJob={setEditingJob} />}
           </section>
         </div>
       )}
@@ -35,8 +38,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Homepage setModal={setModal} />} />
         <Route path="/jobs/:jobId" element={<JobDetails />} />
-        {/* <Route path="/dashboard" element={<Dashboard />} /> */}
-        {/* <Route path="/dashboard/jobs/create" element={<CreateJob />} /> */}
+        <Route path="/dashboard" element={<Dashboard setModal={setModal} setEditingJob={setEditingJob} />} />
 
         <Route path="*" element={<PageNotFound />} />
       </Routes>

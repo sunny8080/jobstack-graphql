@@ -10,10 +10,19 @@ const config: CodegenConfig = {
         contextType: '../graphql/config.js#GraphQLContext',
         useIndexSignature: true,
         mappers: {
-          Job: './../models/Job.model.js#JobDocument',
+          // Job: './../models/Job.model.js#JobDocument',
+          Job: './../types/job.types.js#JobResolverParent',
           Company: './../models/Company.model.js#CompanyDocument',
           User: './../models/User.model.js#UserDocument',
           Application: './../models/Application.model.js#ApplicationDocument',
+        },
+        enumValues: {
+          EmploymentType: {
+            FULL_TIME: 'full-time',
+            PART_TIME: 'part-time',
+            CONTRACT: 'contract',
+            INTERNSHIP: 'internship',
+          },
         },
       },
     },

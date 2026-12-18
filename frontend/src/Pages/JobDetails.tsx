@@ -1,22 +1,39 @@
 import { useNavigate, useParams } from 'react-router';
 import Icon from '../components/Icon';
-import { useQuery } from '@apollo/client/react';
+import { useMutation, useQuery } from '@apollo/client/react';
 import Footer from '../components/Footer';
 import { formatDateIST, jobType } from '../utils/utils';
-import { GetJobDocument } from '../generated/graphql';
+import { ApplyForJobDocument, GetJobDocument } from '../generated/graphql';
+import { useState } from 'react';
 
 const JobDetails = () => {
   const navigate = useNavigate();
   const { jobId } = useParams();
+  const [applyJobMutate, { loading: applyLoading }] = useMutation(ApplyForJobDocument);
 
   const {
     data: { job } = {},
     error,
-    loading,
+    loading: getJobLoading,
   } = useQuery(GetJobDocument, {
     variables: { id: jobId ?? '' },
   });
-  const onApply = () => {};
+
+  const [applied, setApplied] = useState(false);
+  const jobApplied = job?.isApplied || applied;
+
+  const onApply = async () => {
+    if (!job || applied) return;
+    try {
+      const res = await applyJobMutate({ variables: { input: { jobId: job.id } } });
+      if (res.data?.applyForJob) {
+        setApplied(true);
+        // TODO - update cache for dashboard jobs
+      }
+    } catch (error: any) {
+      alert(error?.errors[0].message);
+    }
+  };
 
   return (
     <>
@@ -25,8 +42,8 @@ const JobDetails = () => {
           ← <span>Back to all jobs</span>
         </button>
 
-        {!job && loading && <div>Loading ...</div>}
-        {!job && (!loading || error) && <div>Job not found !!</div>}
+        {!job && getJobLoading && <div>Loading ...</div>}
+        {!job && (!getJobLoading || error) && <div>Job not found !!</div>}
 
         {job && (
           <div className="detail-layout">
@@ -86,8 +103,9 @@ const JobDetails = () => {
                   <span>Compensation</span>
                   <b>{job.salaryRange}</b>
                 </div>
-                <button className="button button-purple apply-button" onClick={onApply}>
-                  Apply for this job <span>↗</span>
+                <button className="button button-purple apply-button" onClick={onApply} disabled={applyLoading || jobApplied}>
+                  {applyLoading ? 'Applying for this job...' : jobApplied ? 'Applied' : 'Apply for this job'}
+                  {jobApplied ? <span>✓</span> : <span>↗</span>}
                 </button>
                 <div className="apply-note">No resume needed. Just you, being you.</div>
               </div>

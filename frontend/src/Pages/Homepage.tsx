@@ -5,7 +5,7 @@ import Icon from '../components/Icon';
 import { useNavigate } from 'react-router';
 
 import { useQuery } from '@apollo/client/react';
-import { GetJobsDocument } from '../generated/graphql';
+import { GetJobsDocument, type GetJobsQuery } from '../generated/graphql';
 import { useAuth } from '../context/AuthContext';
 
 type Props = {
@@ -18,7 +18,7 @@ const Homepage = ({ setModal }: Props) => {
   const navigate = useNavigate();
 
   // const { loading, data } = useQuery(GET_JOBS);
-  const { loading, data } = useQuery(GetJobsDocument);
+  const { loading, data } = useQuery<GetJobsQuery | undefined>(GetJobsDocument);
   const jobs = data?.jobs || [];
 
   return (

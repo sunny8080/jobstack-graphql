@@ -1,7 +1,7 @@
 import type { Resolvers } from '../../generated/graphql.js';
-import type { JobDocument } from '../../models/Job.model.js';
 import { getCompanyById } from '../../services/company.services.js';
 import { createJob, getAllJobs, getJobById, updateJob, deleteJob } from '../../services/job.services.js';
+import { JobResolverParent } from '../../types/job.types.js';
 
 const jobResolver: Resolvers = {
   // Enum resolver
@@ -22,13 +22,16 @@ const jobResolver: Resolvers = {
     jobs: async () => {
       return getAllJobs();
     },
-    job: async (_parent, args) => {
-      return getJobById(args.id);
+    job: async (_parent, args, { user }) => {
+      return getJobById(args.id, user);
     },
   },
 
   Job: {
-    company: async (parent: JobDocument) => {
+    id: (parent: JobResolverParent) => {
+      return parent._id.toString();
+    },
+    company: async (parent: JobResolverParent) => {
       return getCompanyById(parent.company.toString());
     },
   },

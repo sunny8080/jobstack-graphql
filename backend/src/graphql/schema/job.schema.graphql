@@ -10,6 +10,8 @@ type Job {
   status: JobStatus!
   createdAt: String!
   updatedAt: String!
+  applicationCount: Int
+  isApplied: Boolean
 }
 
 enum EmploymentType {
@@ -30,7 +32,7 @@ input CreateJobInput {
   location: String!
   employmentType: EmploymentType!
   category: String!
-  salaryRange: String!
+  salaryRange: String
 }
 
 input UpdateJobInput {

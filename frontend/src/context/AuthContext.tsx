@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const user = userOverride !== undefined ? userOverride : (data?.getCurrentUser ?? null);
 
   if (error) {
-    localStorage.removeItem('token');
+    // localStorage.removeItem('token');
     alert('Something went wrong!!');
     window.location.reload();
   }
