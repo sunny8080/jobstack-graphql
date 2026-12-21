@@ -1,7 +1,10 @@
 import React, { useRef } from 'react';
 import type { JobInterface } from '../types/job.types';
-import { useMutation } from '@apollo/client/react';
+import { useApolloClient, useMutation } from '@apollo/client/react';
 import { CreateJobDocument, DeleteJobDocument, UpdateJobDocument, type EmploymentType } from '../generated/graphql';
+import { useAuth } from '../context/AuthContext';
+import { gql } from '@apollo/client';
+import type { Reference } from '@apollo/client';
 
 type Props = {
   setModal: React.Dispatch<React.SetStateAction<'' | 'login' | 'signup' | 'job-form'>>;
@@ -15,8 +18,10 @@ const JobFormModal = ({ setModal, editingJob, setEditingJob }: Props) => {
   const [createJobMutate, { loading: createLoading }] = useMutation(CreateJobDocument);
   const [updateJobMutate, { loading: updateLoading }] = useMutation(UpdateJobDocument);
   const [deleteJobMutate, { loading: deleteLoading }] = useMutation(DeleteJobDocument);
+  const client = useApolloClient();
   const loading = createLoading || updateLoading;
   const formRef = useRef<HTMLFormElement>(null);
+  const { user } = useAuth();
 
   const onSaveJob = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -35,23 +40,65 @@ const JobFormModal = ({ setModal, editingJob, setEditingJob }: Props) => {
 
     try {
       const input = { title, description, location, employmentType, category, salaryRange };
-      const res = editingJob
-        ? await updateJobMutate({
-            variables: {
-              input: {
-                ...input,
-                id: editingJob.id,
-              },
+      let res = null;
+
+      if (editingJob) {
+        res = await updateJobMutate({
+          variables: {
+            input: {
+              ...input,
+              id: editingJob.id,
             },
-          })
-        : await createJobMutate({
-            variables: {
-              input,
-            },
+          },
+        });
+      } else {
+        res = await createJobMutate({
+          variables: {
+            input,
+          },
+        });
+
+        if (res.data?.createJob) {
+          // update jobs cache inside user query
+          const userCacheId = client.cache.identify({
+            __typename: 'User',
+            id: user?.id,
           });
 
+          const newJob = res.data.createJob;
+
+          if (userCacheId) {
+            client.cache.modify({
+              id: userCacheId,
+              fields: {
+                postedJobs(existingJobRefs = [], { toReference }) {
+                  // const newJobRef = client.cache.writeFragment({
+                  //   fragment: gql`
+                  //     fragment NewJob on Job {
+                  //       id
+                  //       title
+                  //       description
+                  //       createdAt
+                  //       category
+                  //       location
+                  //       employmentType
+                  //       salaryRange
+                  //       applicationCount
+                  //     }
+                  //   `,
+                  //   data: newJob,
+                  // });
+
+                  const newJobRef = toReference(newJob);
+                  return newJobRef ? [newJobRef, ...existingJobRefs] : existingJobRefs;
+                },
+              },
+            });
+          }
+        }
+      }
+
       if (res.data) {
-        // TODO - update caching for jobs
         setModal('');
         setEditingJob(null);
         formRef.current?.reset();
@@ -72,7 +119,30 @@ const JobFormModal = ({ setModal, editingJob, setEditingJob }: Props) => {
         },
       });
       if (res.data?.deleteJob) {
-        // TODO - update cache
+        // 1. remove job reference from User.postedJobs in apollo cache
+        client.cache.modify({
+          id: client.cache.identify({
+            __typename: 'User',
+            id: user?.id,
+          }),
+          fields: {
+            postedJobs(existingJobRefs = [], { readField }) {
+              return existingJobRefs.filter((jobRef: Reference) => readField('id', jobRef) !== editingJob.id);
+            },
+          },
+        });
+
+        // 2. remove deleted job cache
+        client.cache.evict({
+          id: client.cache.identify({
+            __typename: 'Job',
+            id: editingJob.id,
+          }),
+        });
+
+        // 3. remove unreachable cache
+        client.cache.gc();
+
         setModal('');
         setEditingJob(null);
         // alert(res.data.deleteJob);

@@ -1,15 +1,18 @@
 import { useNavigate, useParams } from 'react-router';
 import Icon from '../components/Icon';
-import { useMutation, useQuery } from '@apollo/client/react';
+import { useApolloClient, useMutation, useQuery } from '@apollo/client/react';
 import Footer from '../components/Footer';
 import { formatDateIST, jobType } from '../utils/utils';
 import { ApplyForJobDocument, GetJobDocument } from '../generated/graphql';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 const JobDetails = () => {
   const navigate = useNavigate();
   const { jobId } = useParams();
   const [applyJobMutate, { loading: applyLoading }] = useMutation(ApplyForJobDocument);
+  const apolloClient = useApolloClient();
+  const { user } = useAuth();
 
   const {
     data: { job } = {},
@@ -24,15 +27,32 @@ const JobDetails = () => {
 
   const onApply = async () => {
     if (!job || applied) return;
-    try {
-      const res = await applyJobMutate({ variables: { input: { jobId: job.id } } });
-      if (res.data?.applyForJob) {
-        setApplied(true);
-        // TODO - update cache for dashboard jobs
-      }
-    } catch (error: any) {
-      alert(error?.errors[0].message);
-    }
+
+    await applyJobMutate({
+      variables: { input: { jobId: job.id } },
+      onCompleted: (data) => {
+        // update applied jobs list in candidate dashboard
+        if (data?.applyForJob) {
+          apolloClient.cache.modify({
+            id: apolloClient.cache.identify({
+              __typename: 'User',
+              id: user?.id,
+            }),
+            fields: {
+              applications(existingApplicationRefs = [], { toReference }) {
+                const appliedJobRef = toReference(data.applyForJob);
+                return appliedJobRef ? [appliedJobRef, ...existingApplicationRefs] : existingApplicationRefs;
+              },
+            },
+          });
+
+          setApplied(true);
+        }
+      },
+      onError: (error: any) => {
+        alert(error.message);
+      },
+    });
   };
 
   return (

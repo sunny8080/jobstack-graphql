@@ -149,6 +149,11 @@ export const deleteJob = async (jobId: string, user: UserDocument | null) => {
   try {
     const job = await JobModel.findOneAndDelete({ _id: jobId, employer: user!._id });
     if (!job) throw new ApiError('Job not found', 'NOT_FOUND');
+
+    // Delete all applications related to this job
+    await ApplicationModel.deleteMany({
+      job: job._id,
+    });
     return 'Job deleted successfully';
   } catch (error) {
     if (error instanceof ApiError) {
