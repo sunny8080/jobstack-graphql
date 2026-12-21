@@ -1,23 +1,10 @@
 import { graphql } from '../../generated/gql';
+import { JOB_FRAGMENT } from '../fragments/job.fragments';
 
 export const GET_JOBS = graphql(`
   query GetJobs {
     jobs {
-      id
-      title
-      location
-      employmentType
-      category
-      salaryRange
-      company {
-        id
-        name
-        website
-        description
-      }
-      status
-      createdAt
-      description
+      ...${JOB_FRAGMENT}
     }
   }
 `);
@@ -25,22 +12,8 @@ export const GET_JOBS = graphql(`
 export const GET_JOB = graphql(`
   query GetJob($id: ID!) {
     job(id: $id) {
-      id
-      title
-      location
-      employmentType
-      category
-      salaryRange
-      company {
-        id
-        name
-        website
-        description
-      }
-      status
-      createdAt
+      ...${JOB_FRAGMENT}
       updatedAt
-      description
       isApplied
     }
   }
