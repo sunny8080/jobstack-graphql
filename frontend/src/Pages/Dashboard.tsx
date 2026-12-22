@@ -1,4 +1,4 @@
-import { skipToken, useMutation, useQuery } from '@apollo/client/react';
+import { skipToken, useApolloClient, useMutation, useQuery } from '@apollo/client/react';
 import { useAuth } from '../context/AuthContext';
 import { FetchCandidateDashboardDocument, FetchEmployerDashboardDocument, RegisterCompanyDocument } from '../generated/graphql';
 import Icon from '../components/Icon';
@@ -23,6 +23,7 @@ const Dashboard = ({ setModal, setEditingJob }: Props) => {
   const [registerCompanyMutate, { loading: loadingRegister }] = useMutation(RegisterCompanyDocument);
   const loading = loadingQuery || loadingRegister;
   const navigate = useNavigate();
+  const { cache } = useApolloClient();
 
   if (!user) return;
 
@@ -51,8 +52,20 @@ const Dashboard = ({ setModal, setEditingJob }: Props) => {
       });
 
       if (res.data?.registerCompany) {
-        // TODO - update company cache
-        console.log(res.data);
+        // update company cache for user in employer dashboard
+        const createdCompany = res.data.registerCompany;
+
+        cache.modify({
+          id: cache.identify({
+            __typename: 'User',
+            id: user.id,
+          }),
+          fields: {
+            company(_, { toReference }) {
+              return toReference(createdCompany);
+            },
+          },
+        });
       }
     } catch (error) {
       // do nothing

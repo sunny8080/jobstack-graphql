@@ -99,9 +99,9 @@ export const getCurrentUserCompany = async (user: UserDocument | null) => {
     requiresEmployer(user);
 
     const company = await CompanyModel.findOne({ owner: user!._id });
-    if (!company) {
-      throw new ApiError('Company not found', 'NOT_FOUND');
-    }
+    // if (!company) {
+    //   throw new ApiError('Company not found', 'NOT_FOUND');
+    // }
     return company;
   } catch (error) {
     if (error instanceof ApiError) {
