@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Footer from '../components/Footer';
 import { JobCard } from '../components/JobCard';
 import Icon from '../components/Icon';
 import { useNavigate } from 'react-router';
 
-import { useQuery } from '@apollo/client/react';
-import { GetJobsDocument } from '../generated/graphql';
+import { useApolloClient, useQuery } from '@apollo/client/react';
+import { GetJobsDocument, JobFragmentFragmentDoc } from '../generated/graphql';
 import { useAuth } from '../context/AuthContext';
+import { useFragment } from '../generated';
 
 type Props = {
   setModal: React.Dispatch<React.SetStateAction<'' | 'login' | 'signup' | 'job-form'>>;
@@ -16,14 +17,24 @@ const Homepage = ({ setModal }: Props) => {
   const [search, setSearch] = useState('');
   const { user } = useAuth();
   const navigate = useNavigate();
+  const limit = 5;
+  const [page, setPage] = useState(1);
+  const client = useApolloClient();
 
-  // const { loading, data } = useQuery(GET_JOBS);
   const { loading, data } = useQuery(GetJobsDocument, {
-    fetchPolicy: 'cache-and-network',
+    variables: {
+      offset: (page - 1) * limit,
+      limit,
+    },
   });
-  const jobs = data?.jobs || [];
 
-  // TODO - add pagination in jobs list
+  const jobsData = data?.jobs;
+  const jobs = useFragment(JobFragmentFragmentDoc, data?.jobs.jobs ?? []);
+
+  useEffect(() => {
+    // invalidate queries in case of homepage mount again
+    client.cache.evict({ id: 'ROOT_QUERY', fieldName: 'jobs' });
+  }, [client]);
 
   return (
     <>
@@ -179,30 +190,27 @@ const Homepage = ({ setModal }: Props) => {
               </div>
             )}
           </div>
-          {/* {filteredJobs.length > pageSize && (
+
+          {jobsData?.jobs.length && (
             <div className="pagination">
               <span>
-                Showing{' '}
-                <b>
-                  {(pageNum - 1) * pageSize + 1}–{Math.min(pageNum * pageSize, filteredJobs.length)}
-                </b>{' '}
-                of <b>{filteredJobs.length}</b> opportunities
+                Showing <b>{jobsData.jobs.length}</b> of <b>{jobsData.totalCount}</b> opportunities
               </span>
               <div className="page-controls">
-                <button disabled={pageNum === 1} onClick={() => setPageNum(pageNum - 1)}>
+                <button disabled={!jobsData.hasPreviousPage} onClick={() => setPage((prev) => prev - 1)}>
                   ←
                 </button>
-                {Array.from({ length: Math.ceil(filteredJobs.length / pageSize) }, (_, index) => (
-                  <button className={pageNum === index + 1 ? 'current' : ''} key={index} onClick={() => setPageNum(index + 1)}>
-                    {index + 1}
-                  </button>
-                ))}
-                <button disabled={pageNum === Math.ceil(filteredJobs.length / pageSize)} onClick={() => setPageNum(pageNum + 1)}>
+
+                <span className="flex items-center mx-2">
+                  Page {jobsData.currentPage} of {jobsData.totalPages}
+                </span>
+
+                <button disabled={!jobsData.hasNextPage} onClick={() => setPage((prev) => prev + 1)}>
                   →
                 </button>
               </div>
             </div>
-          )} */}
+          )}
         </section>
 
         <section className="employer-banner">

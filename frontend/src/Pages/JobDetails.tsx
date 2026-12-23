@@ -3,7 +3,8 @@ import Icon from '../components/Icon';
 import { useApolloClient, useMutation, useQuery } from '@apollo/client/react';
 import Footer from '../components/Footer';
 import { formatDateIST, jobType } from '../utils/utils';
-import { ApplyForJobDocument, GetJobDocument } from '../generated/graphql';
+import { ApplyForJobDocument, GetJobDocument, JobFragmentFragmentDoc } from '../generated/graphql';
+import { useFragment } from '../generated';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
@@ -15,15 +16,17 @@ const JobDetails = () => {
   const { user } = useAuth();
 
   const {
-    data: { job } = {},
+    data: { job: maskedJob } = {},
     error,
     loading: getJobLoading,
   } = useQuery(GetJobDocument, {
     variables: { id: jobId ?? '' },
   });
 
+  const job = useFragment(JobFragmentFragmentDoc, maskedJob);
+
   const [applied, setApplied] = useState(false);
-  const jobApplied = job?.isApplied || applied;
+  const jobApplied = maskedJob?.isApplied || applied;
 
   const onApply = async () => {
     if (!job || applied) return;

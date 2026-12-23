@@ -1,11 +1,8 @@
 import { useNavigate } from 'react-router';
 import { formatDateIST, jobType } from '../utils/utils';
-import type { GetJobsQuery } from '../generated/graphql';
-// import type { GetJobsDocument } from '../generated/graphql';
-// import type { ResultOf } from '@graphql-typed-document-node/core';
+import type { JobFragmentFragment } from '../generated/graphql';
 
-type Job = NonNullable<GetJobsQuery['jobs']>[number];
-// type Job = NonNullable<ResultOf<typeof GetJobsDocument>['jobs']>[number];
+type Job = JobFragmentFragment;
 
 type JobCardProps = {
   job: Job;

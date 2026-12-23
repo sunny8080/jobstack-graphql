@@ -98,6 +98,16 @@ export type Job = {
   updatedAt: Scalars['String']['output'];
 };
 
+export type JobPagination = {
+  __typename?: 'JobPagination';
+  currentPage: Scalars['Int']['output'];
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPreviousPage: Scalars['Boolean']['output'];
+  jobs: Array<Job>;
+  totalCount: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
 export enum JobStatus {
   Closed = 'CLOSED',
   Opened = 'OPENED'
@@ -171,7 +181,7 @@ export type Query = {
   getReceivedApplications: Array<Application>;
   getSentApplications: Array<Application>;
   job: Job;
-  jobs?: Maybe<Array<Job>>;
+  jobs: JobPagination;
 };
 
 
@@ -192,6 +202,12 @@ export type QueryGetReceivedApplicationsArgs = {
 
 export type QueryJobArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryJobsArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type RegisterCompanyInput = {
@@ -326,6 +342,7 @@ export type ResolversTypes = ResolversObject<{
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   Job: ResolverTypeWrapper<JobResolverParent>;
+  JobPagination: ResolverTypeWrapper<Omit<JobPagination, 'jobs'> & { jobs: Array<ResolversTypes['Job']> }>;
   JobStatus: JobStatus;
   LoginInput: LoginInput;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
@@ -352,6 +369,7 @@ export type ResolversParentTypes = ResolversObject<{
   ID: Scalars['ID']['output'];
   Int: Scalars['Int']['output'];
   Job: JobResolverParent;
+  JobPagination: Omit<JobPagination, 'jobs'> & { jobs: Array<ResolversParentTypes['Job']> };
   LoginInput: LoginInput;
   Mutation: Record<PropertyKey, never>;
   Query: Record<PropertyKey, never>;
@@ -412,6 +430,15 @@ export type JobResolvers<ContextType = GraphQLContext, ParentType extends Resolv
   updatedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 }>;
 
+export type JobPaginationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['JobPagination'] = ResolversParentTypes['JobPagination']> = ResolversObject<{
+  currentPage?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  hasNextPage?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  hasPreviousPage?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  jobs?: Resolver<Array<ResolversTypes['Job']>, ParentType, ContextType>;
+  totalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  totalPages?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+}>;
+
 export type MutationResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = ResolversObject<{
   _empty?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   applyForJob?: Resolver<ResolversTypes['Application'], ParentType, ContextType, RequireFields<MutationApplyForJobArgs, 'input'>>;
@@ -433,7 +460,7 @@ export type QueryResolvers<ContextType = GraphQLContext, ParentType extends Reso
   getReceivedApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType, RequireFields<QueryGetReceivedApplicationsArgs, 'jobId'>>;
   getSentApplications?: Resolver<Array<ResolversTypes['Application']>, ParentType, ContextType>;
   job?: Resolver<ResolversTypes['Job'], ParentType, ContextType, RequireFields<QueryJobArgs, 'id'>>;
-  jobs?: Resolver<Maybe<Array<ResolversTypes['Job']>>, ParentType, ContextType>;
+  jobs?: Resolver<ResolversTypes['JobPagination'], ParentType, ContextType, RequireFields<QueryJobsArgs, 'limit' | 'offset'>>;
 }>;
 
 export type UserResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['User'] = ResolversParentTypes['User']> = ResolversObject<{
@@ -454,6 +481,7 @@ export type Resolvers<ContextType = GraphQLContext> = ResolversObject<{
   EmploymentType?: EmploymentTypeResolvers;
   GetApplicationsResType?: GetApplicationsResTypeResolvers<ContextType>;
   Job?: JobResolvers<ContextType>;
+  JobPagination?: JobPaginationResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
   User?: UserResolvers<ContextType>;

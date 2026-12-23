@@ -6,8 +6,38 @@ import { UserDocument } from '../models/User.model.js';
 import ApiError from '../utils/ApiError.js';
 import { requiresAuth, requiresEmployer } from '../utils/utils.js';
 
-export const getAllJobs = async () => {
-  return JobModel.find({}).sort({ createdAt: -1 });
+export const getAllJobs = async (offset: number, limit: number) => {
+  try {
+    offset = Math.max(offset, 0);
+    limit = Math.min(limit ? limit : 10, 20);
+
+    const jobsQuery = JobModel.find({
+      status: 'opened',
+    })
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(offset)
+      .limit(limit)
+      .lean()
+      .exec();
+
+    const [jobs, totalCount] = await Promise.all([jobsQuery, JobModel.countDocuments({ status: 'opened' }).exec()]);
+    const currentPage = Math.floor(offset / limit) + 1;
+    const totalPages = Math.ceil(totalCount / limit);
+
+    return {
+      jobs,
+      totalCount,
+      currentPage,
+      totalPages,
+      hasNextPage: currentPage < totalPages,
+      hasPreviousPage: currentPage > 1 && totalPages > 0,
+    };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError('Something went wrong!!', 'INTERNAL_SERVER_ERROR');
+  }
 };
 
 export const getJobById = async (jobId: string, user: UserDocument | null) => {

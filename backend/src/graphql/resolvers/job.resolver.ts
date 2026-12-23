@@ -19,8 +19,8 @@ const jobResolver: Resolvers = {
 
   Query: {
     // jobs: async (_parent: unknown, _args: any, _context: GraphQLContext) => {
-    jobs: async () => {
-      return getAllJobs();
+    jobs: async (_, { offset, limit }) => {
+      return getAllJobs(offset, limit);
     },
     job: async (_parent, args, { user }) => {
       return getJobById(args.id, user);

@@ -45,8 +45,17 @@ input UpdateJobInput {
   salaryRange: String
 }
 
+type JobPagination {
+  jobs: [Job!]!
+  currentPage: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  totalCount: Int!
+  totalPages: Int!
+}
+
 extend type Query {
-  jobs: [Job!]
+  jobs(offset: Int = 0, limit: Int = 10): JobPagination!
   job(id: ID!): Job!
 }
 

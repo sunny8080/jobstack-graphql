@@ -1,9 +1,16 @@
 import { graphql } from '../../generated/gql';
 
 export const GET_JOBS = graphql(`
-  query GetJobs {
-    jobs {
-      ...JobFragment
+  query GetJobs($offset: Int!, $limit: Int!) {
+    jobs(offset: $offset, limit: $limit) {
+      currentPage
+      hasNextPage
+      hasPreviousPage
+      totalCount
+      totalPages
+      jobs {
+        ...JobFragment
+      }
     }
   }
 `);
