@@ -1,7 +1,7 @@
 import type { Resolvers } from '../../generated/graphql.js';
-import { getCompanyById } from '../../services/company.services.js';
 import { createJob, getAllJobs, getJobById, updateJob, deleteJob } from '../../services/job.services.js';
 import { JobResolverParent } from '../../types/job.types.js';
+import ApiError from '../../utils/ApiError.js';
 
 const jobResolver: Resolvers = {
   // Enum resolver
@@ -31,8 +31,13 @@ const jobResolver: Resolvers = {
     id: (parent: JobResolverParent) => {
       return parent._id.toString();
     },
-    company: async (parent: JobResolverParent) => {
-      return getCompanyById(parent.company.toString());
+    company: async (parent: JobResolverParent, _args, { companyLoader }) => {
+      // handle N+1 problem
+      const company = await companyLoader.load(parent.company.toString());
+      if (!company) {
+        throw new ApiError('Company not found', 'NOT_FOUND');
+      }
+      return company;
     },
   },
 
