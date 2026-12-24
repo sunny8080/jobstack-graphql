@@ -1,7 +1,6 @@
 import type { Resolvers } from '../../generated/graphql.js';
 import { applyForJob, getSentApplications, getReceivedApplications, getApplications } from '../../services/application.services.js';
-import { getJobById } from '../../services/job.services.js';
-import { getUserById } from '../../services/user.services.js';
+import ApiError from '../../utils/ApiError.js';
 
 const applicationResolver: Resolvers = {
   ApplicationStatus: {
@@ -30,11 +29,15 @@ const applicationResolver: Resolvers = {
   },
 
   Application: {
-    candidate: async (parent) => {
-      return getUserById(parent.candidate.toString());
+    candidate: async (parent, _args, { userLoader }) => {
+      const candidate = await userLoader.load(parent.candidate.toString());
+      if (!candidate) throw new ApiError('User not found', 'NOT_FOUND');
+      return candidate;
     },
-    job: async (parent, _, { user }) => {
-      return getJobById(parent.job.toString(), user);
+    job: async (parent, _args, { jobLoader }) => {
+      const job = await jobLoader.load(parent.job.toString());
+      if (!job) throw new ApiError('Job not found', 'NOT_FOUND');
+      return job;
     },
   },
 };
