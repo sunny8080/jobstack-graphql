@@ -67,7 +67,7 @@ app.get('/', (_req, res) => {
 try {
   await connectDatabase();
 
-  httpServer.listen(PORT, () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.info(`⚙️ Server is running at : http://localhost:${PORT}`);
     console.info(`🚀 GraphQL is running at : http://localhost:${PORT}/graphql`);
   });

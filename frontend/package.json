@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite\" \"graphql-codegen --watch\"",
+    "dev": "concurrently \"vite --host 0.0.0.0\" \"graphql-codegen --watch\"",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --host",
     "codegen": "graphql-codegen",
     "codegen:watch": "graphql-codegen --watch"
   },
@@ -39,6 +39,7 @@
     "@vitest/ui": "^5.1.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "concurrently": "^10.1.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",

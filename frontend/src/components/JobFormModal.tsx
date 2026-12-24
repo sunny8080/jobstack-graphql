@@ -3,7 +3,7 @@ import type { JobInterface } from '../types/job.types';
 import { useApolloClient, useMutation } from '@apollo/client/react';
 import { CreateJobDocument, DeleteJobDocument, UpdateJobDocument, type EmploymentType } from '../generated/graphql';
 import { useAuth } from '../context/AuthContext';
-import { gql } from '@apollo/client';
+// import { gql } from '@apollo/client';
 import type { Reference } from '@apollo/client';
 
 type Props = {

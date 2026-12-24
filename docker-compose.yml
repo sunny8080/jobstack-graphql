@@ -1,0 +1,83 @@
+services:
+  frontend:
+    container_name: jobstack-frontend
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CODEGEN_SCHEMA=http://backend:3000/graphql
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - jobstack-network
+
+  backend:
+    container_name: jobstack-backend
+    build:
+      context: ./backend
+    ports:
+      - 3000:3000
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - MONGODB_URI=mongodb://database:27017/jobstack
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - jobstack-network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  database:
+    container_name: jobstack-database
+    image: mongo:9.0
+    restart: always
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - jobstack-volume:/data/db
+    networks:
+      - jobstack-network
+
+  mongo-express:
+    image: mongo-express
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://database:27017/jobstack
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: nimda
+    depends_on:
+      - database
+    networks:
+      - jobstack-network
+
+volumes:
+  jobstack-volume:
+
+networks:
+  jobstack-network:
+    driver: bridge

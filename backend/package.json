@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc && copyfiles -u 1 \"src/graphql/schema/**/*.graphql\" \"src/data/*.json\" dist",
-    "start": "npm run build && NODE_ENV=production node dist/server.js",
+    "start": "NODE_ENV=production node dist/server.js",
     "dev": "concurrently \"tsx watch src/server.ts\" \"graphql-codegen --watch\"",
     "typecheck": "tsc --noEmit",
     "codegen": "graphql-codegen",
